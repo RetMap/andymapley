@@ -159,11 +159,15 @@ ul, ol { padding: 0; list-style: none; }
 }
 .funnel__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .funnel__title { font-weight: 900; font-stretch: 70%; text-transform: uppercase; font-size: 1.5rem; letter-spacing: .01em; }
-.funnel__hint { font-size: .78rem; font-weight: 600; color: var(--yellow); }
+.funnel__badge { font-size: .72rem; font-weight: 800; font-stretch: 108%; letter-spacing: .06em; text-transform: uppercase; background: var(--yellow); color: var(--ink); padding: 5px 11px; border-radius: 99px; animation: nudge 2.4s var(--ease) infinite; }
+@keyframes nudge { 0%, 70%, 100% { transform: none; } 80% { transform: rotate(-4deg) scale(1.08); } 90% { transform: rotate(3deg) scale(1.08); } }
+.funnel__goal { font-size: .85rem; line-height: 1.35; margin-bottom: 4px; color: rgba(255,255,255,.9); }
+.funnel__goal b { color: var(--yellow); font-weight: 800; }
+.funnel__goal i { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--red); color: var(--white); font-style: normal; font-weight: 900; font-size: .7rem; vertical-align: 1px; }
 .funnel__stage { position: relative; height: clamp(250px, 36vh, 330px); }
 .funnel__stage canvas { width: 100%; height: 100%; }
 .funnel__hotspots button {
-  position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; transform: translate(-50%, -50%);
+  position: absolute; width: 44px; height: 44px; border-radius: 50%; border: 0; background: transparent; transform: translate(-50%, -50%); cursor: pointer;
 }
 .funnel__hotspots { position: absolute; inset: 0; pointer-events: none; }
 .funnel__hotspots button { pointer-events: auto; }
@@ -171,7 +175,7 @@ ul, ol { padding: 0; list-style: none; }
 .funnel__list { display: grid; gap: 8px; margin-top: 6px; }
 .leak {
   width: 100%; text-align: left;
-  display: grid; grid-template-columns: 34px 1fr 26px; gap: 10px; align-items: center;
+  display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center;
   padding: 10px 12px; border-radius: 12px;
   background: rgba(255,255,255,.08); border: 1.5px solid rgba(255,255,255,.22);
   transition: background .2s, border-color .2s, transform .2s var(--ease);
@@ -182,12 +186,13 @@ ul, ol { padding: 0; list-style: none; }
 .leak__problem { font-weight: 700; font-size: .93rem; }
 .leak__fix { font-size: .8rem; color: rgba(255,255,255,.75); display: none; }
 .leak__fix b { color: var(--yellow); font-weight: 700; }
-.leak__state { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--red); position: relative; }
+.leak__state { padding: 4px 11px; border-radius: 99px; border: 2px solid var(--red); color: var(--white); background: var(--red); font-size: .68rem; font-weight: 800; font-stretch: 108%; letter-spacing: .06em; text-transform: uppercase; }
+.leak__state::before { content: 'Plug it'; }
 .leak[aria-pressed="true"] { background: rgba(255,214,10,.14); border-color: var(--yellow); }
 .leak[aria-pressed="true"] .leak__n { color: var(--yellow); }
 .leak[aria-pressed="true"] .leak__fix { display: block; }
-.leak[aria-pressed="true"] .leak__state { background: var(--yellow); border-color: var(--yellow); }
-.leak[aria-pressed="true"] .leak__state::after { content: ""; position: absolute; left: 6px; top: 2px; width: 6px; height: 11px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.leak[aria-pressed="true"] .leak__state { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
+.leak[aria-pressed="true"] .leak__state::before { content: '✓ Fixed'; }
 
 .funnel__readout { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 14px; padding-top: 14px; border-top: 1.5px dashed rgba(255,255,255,.3); }
 .readout__num { display: block; font-weight: 900; font-stretch: 62%; font-size: 3.4rem; line-height: .8; color: var(--yellow); font-variant-numeric: tabular-nums; }

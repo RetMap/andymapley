@@ -76,14 +76,19 @@
   function toggle(i) {
     patched[i] = !patched[i];
     buttons[i].setAttribute('aria-pressed', String(patched[i]));
-    const n = patched.filter(Boolean).length;
-    if (n > 0 && hintEl) hintEl.textContent = n === 3 ? 'All plugged' : (3 - n) + ' to go';
     updateMessage();
     if (reduced) { warm(); }
   }
 
   function updateMessage() {
     const n = patched.filter(Boolean).length;
+    if (hintEl) {
+      hintEl.innerHTML = n === 0
+        ? '<b>0 / 3</b> leaks plugged. Click a red <i aria-hidden="true">!</i> in the funnel, or a card below, to fix it.'
+        : n === 3
+          ? '<b>3 / 3</b> plugged. Funnel fixed. Click any fix to undo it and compare.'
+          : '<b>' + n + ' / 3</b> leaks plugged. ' + (3 - n) + ' to go.';
+    }
     const base = analyticRate0();
     const now = analyticRate();
     if (n === 0) msgEl.textContent = 'Illustrative simulation. The three fixes are real; the traffic is not.';

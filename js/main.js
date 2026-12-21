@@ -18,6 +18,13 @@
   window.addEventListener('resize', setNav);
   setNav();
 
+  /* ---------- email (assembled here so it isn't sitting in the page source) ---------- */
+  (function () {
+    const addr = ['andrewmapley', 'hotmail.com'].join('@');
+    document.querySelectorAll('[data-mail]').forEach(a => { a.href = 'mailto:' + addr; });
+    document.querySelectorAll('[data-mail-text]').forEach(t => { t.textContent = addr; });
+  })();
+
   /* ---------- A/B tests ---------- */
   const tests = Array.from(document.querySelectorAll('.test'));
   const scoreEl = document.getElementById('testsScore');
@@ -76,48 +83,39 @@
   const roleTitle = document.getElementById('roleTitle');
   const roleText = document.getElementById('roleText');
   const moreBtn = document.getElementById('ledgerMore');
-  const COLLAPSED = 8;
   let expanded = false;
   let current = 'all';
 
   const roles = {
     all: [
-      'Product management, from web delivery to growth',
-      'Eighteen results across four employers. Estimates are marked as estimates; test results are measured lifts from A/B tests.'
+      'Product management, 2020 to now',
+      'Highlights from three product roles. Estimates are marked as estimates; test results are measured lifts from A/B tests.'
     ],
     tui: [
-      'Digital Product Manager · TUI · April 2024 to now',
-      'Own acquisition performance for the destination and holiday pages that customers land on from search, paid and direct. 24 initiatives across page migrations, tests and answer engine optimisation, in the UK, Ireland, Netherlands, Nordics and DACH.'
+      'Digital Product Manager, Acquisition & AEO · TUI · April 2024 to now',
+      'Own acquisition performance for the destination and holiday pages that customers land on from search, paid and direct. Led 24 initiatives across page migrations, tests and answer engine optimisation in the UK, Ireland, Netherlands, Nordics and DACH, plus Marella Cruise and river cruise pages.'
     ],
     hb: [
       'Product Manager, Customer and Loyalty · Holland & Barrett · Aug 2022 to Feb 2024',
-      'Owned account, orders, customer data and loyalty for the digital products, and the loyalty roadmap within product and technology.'
+      'Led the squad for customer account, loyalty and subscriptions, and owned the loyalty roadmap: prioritised by commercial impact, customer outcomes and feasibility, with performance presented to senior leadership.'
     ],
     ms: [
       'Product Manager, Loyalty · Marks & Spencer · Dec 2020 to Aug 2022',
-      'Product Manager for Sparks loyalty, and before that for the Payments and Subscriptions squads. Product lead for loyalty marketing campaigns and experiments.'
+      'Product Manager for M&S Sparks, including a new paid membership proposition, and before that for the Payments and Subscriptions squads. Lead product representative for loyalty marketing.'
     ],
-    is: [
-      'Lead Digital Experience Manager · Interactive Schools · 2017 to 2020',
-      'Led the team that designed, built and launched ecommerce and content websites for schools. This is where I learned how digital products get made, and where they break.'
-    ]
   };
 
   function render() {
-    let shown = 0;
     rows.forEach(r => {
       const match = current === 'all' || r.dataset.co === current;
       let hide = !match;
-      if (match) {
-        shown++;
-        if (current === 'all' && !expanded && shown > COLLAPSED) hide = true;
-      }
+      // In the All view, show the highlights first; the rest sit behind the button.
+      if (match && current === 'all' && !expanded && !r.hasAttribute('data-lead')) hide = true;
       r.hidden = hide;
     });
-    const total = rows.filter(r => current === 'all' || r.dataset.co === current).length;
-    const needMore = current === 'all' && total > COLLAPSED;
-    moreBtn.hidden = !needMore;
-    moreBtn.textContent = expanded ? 'Show fewer' : 'Show all ' + total + ' results';
+    const total = rows.length;
+    moreBtn.hidden = current !== 'all';
+    moreBtn.textContent = expanded ? 'Show highlights only' : 'Show all ' + total + ' results';
     const [t, p] = roles[current];
     roleTitle.textContent = t;
     roleText.textContent = p;
@@ -132,6 +130,13 @@
   });
   moreBtn.addEventListener('click', () => { expanded = !expanded; render(); });
   render();
+
+  document.querySelectorAll('[data-jump]').forEach(a => {
+    a.addEventListener('click', () => {
+      const tab = tabs.find(t => t.dataset.co === a.dataset.jump);
+      if (tab) tab.click();
+    });
+  });
 
   /* ---------- pixel canvas ---------- */
   const pc = document.getElementById('pixCanvas');

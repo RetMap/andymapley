@@ -16,13 +16,13 @@
 </head>
 <body>
 
-<a class="skip" href="#work">Skip to content</a>
+<a class="skip" href="#record">Skip to content</a>
 
 <header class="nav" id="nav">
   <a class="nav__mark" href="#top" aria-label="Andy Mapley, back to top">Andy Mapley</a>
   <nav class="nav__links" aria-label="Sections">
+    <a href="#record">Experience</a>
     <a href="#work">Work</a>
-    <a href="#record">Record</a>
     <a href="#about">About</a>
     <a href="#shelf">Shelf</a>
     <a href="#hello" class="nav__cta">Say hello</a>
@@ -43,7 +43,8 @@
     </h1>
     <p class="hero__sub">I'm Andy Mapley, a product manager for acquisition and retention growth. Ten-plus years in digital, most recently at TUI, Holland &amp; Barrett and M&amp;S. Discovery to find the leak, experiments to prove the fix.</p>
     <div class="hero__actions">
-      <a class="btn btn--yellow" href="#work">Play with the work</a>
+      <a class="btn btn--yellow" href="#record">See my experience</a>
+      <a class="btn btn--line" href="#work">Play with the work</a>
       <a class="btn btn--line" href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
   </div>
@@ -88,6 +89,152 @@
       <div><span class="readout__num" id="rateNow">20%</span><span class="readout__lbl">of visitors reach the end</span></div>
       <p class="readout__msg" id="rateMsg">Illustrative simulation. The three fixes are real; the traffic is not.</p>
     </div>
+  </div>
+</section>
+
+
+<!-- ============ EXPERIENCE STRIP ============ -->
+<section class="xp" data-nav="light" aria-label="Product management experience">
+  <ul class="xp__list">
+    <li><a href="#record" data-jump="tui">
+      <span class="xp__co">TUI</span>
+      <span class="xp__role">Digital Product Manager</span>
+      <span class="xp__dates">Apr 2024 – now</span>
+      <span class="xp__go" aria-hidden="true">See results ↓</span>
+    </a></li>
+    <li><a href="#record" data-jump="hb">
+      <span class="xp__co">Holland &amp; Barrett</span>
+      <span class="xp__role">Product Manager, Customer &amp; Loyalty</span>
+      <span class="xp__dates">Aug 2022 – Feb 2024</span>
+      <span class="xp__go" aria-hidden="true">See results ↓</span>
+    </a></li>
+    <li><a href="#record" data-jump="ms">
+      <span class="xp__co">Marks &amp; Spencer</span>
+      <span class="xp__role">Product Manager, Loyalty</span>
+      <span class="xp__dates">Dec 2020 – Aug 2022</span>
+      <span class="xp__go" aria-hidden="true">See results ↓</span>
+    </a></li>
+  </ul>
+</section>
+
+<!-- ============ RECORD: TIMELINE + LEDGER ============ -->
+<section class="record" id="record" data-nav="light" aria-labelledby="record-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Product experience</p>
+      <h2 id="record-title" class="display">Three product roles, one habit.</h2>
+      <p class="sec-head__p">Find where customers drop off, decide what to fix first, prove it with data. Pick a role to filter the results.</p>
+    </div>
+
+    <div class="timeline" role="tablist" aria-label="Filter results by product role" id="timeline">
+      <button type="button" role="tab" class="tl tl--all" data-co="all" aria-selected="true">
+        <span class="tl__name">All roles</span>
+        <span class="tl__dates">2020 → now</span>
+      </button>
+      <button type="button" role="tab" class="tl tl--ms" data-co="ms" aria-selected="false" style="--w:20">
+        <span class="tl__name">M&amp;S</span>
+        <span class="tl__dates">2020 – 2022</span>
+      </button>
+      <button type="button" role="tab" class="tl tl--hb" data-co="hb" aria-selected="false" style="--w:18">
+        <span class="tl__name">Holland &amp; Barrett</span>
+        <span class="tl__dates">2022 – 2024</span>
+      </button>
+      <button type="button" role="tab" class="tl tl--tui" data-co="tui" aria-selected="false" style="--w:33">
+        <span class="tl__name">TUI</span>
+        <span class="tl__dates">2024 – now</span>
+      </button>
+    </div>
+
+    <div class="role" id="rolePanel" aria-live="polite">
+      <p class="role__title" id="roleTitle">Product management, from web delivery to growth</p>
+      <p class="role__text" id="roleText">Sixteen results across three product roles. Estimated figures are marked as estimates; test results are measured lifts from A/B tests.</p>
+    </div>
+
+    <ol class="ledger" id="ledger">
+      <li class="row" data-co="tui">
+        <span class="row__fig">€6m+</span>
+        <div class="row__body"><h3>Estimated margin benefit across 24 initiatives</h3><p>A roadmap of page migrations, A/B tests and answer engine optimisation on the destination and holiday pages millions of customers land on. Estimated, not booked.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+13.2%</span>
+        <div class="row__body"><h3>Customers entering the booking flow</h3><p>From migrating UK holiday type pages (say, all inclusive holidays to Spain) onto TUI's new web platform. The biggest single contributor to the roadmap's estimated margin.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+14.7%</span>
+        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>The same migration work, on river cruise pages.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+12.3%</span>
+        <div class="row__body"><h3>Destination page to hotel page, UK mobile</h3><p>Moving accommodation cards higher up the page. +6.0% in the Nordics.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+6.3%</span>
+        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>A collapsed search panel on mobile. Found through continuous discovery: customer research, analytics, behaviour data and old test results.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+6.2%</span>
+        <div class="row__body"><h3>More customers progressing to a holiday page</h3><p>From a new static page template launched across regions. SEO ranking improved by 0.7.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+8.7pts</span>
+        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>Working with the AI team to use LLMs for answer engine optimisation, so TUI shows up in AI-generated answers as well as search. UK All Inclusive visibility rose 5 points.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">€247k</span>
+        <div class="row__body"><h3>Estimated saving in paid map lookups</h3><p>Replaced live maps with a static image on UK and Nordic pages. Small trade-off, clear return.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">0 → 1</span>
+        <div class="row__body"><h3>Page-level A/B testing, built from scratch</h3><p>So a major redesign could be tested against the legacy page before anything rolled out.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+
+      <li class="row" data-co="hb">
+        <span class="row__fig">£829k</span>
+        <div class="row__body"><h3>Annual customer value</h3><p>From unifying customer identity and loyalty accounts at sign-up: one membership journey, online and in store.</p></div>
+        <span class="row__co">H&amp;B</span>
+      </li>
+      <li class="row" data-co="hb">
+        <span class="row__fig">£50k</span>
+        <div class="row__body"><h3>A year saved in customer service costs</h3><p>An account chat widget that automated the common queries.</p></div>
+        <span class="row__co">H&amp;B</span>
+      </li>
+      <li class="row" data-co="hb">
+        <span class="row__fig">−10%</span>
+        <div class="row__body"><h3>Monthly customer service contacts</h3><p>Worked with customer service to find and remove pain points in the online account journey.</p></div>
+        <span class="row__co">H&amp;B</span>
+      </li>
+      <li class="row" data-co="hb">
+        <span class="row__fig">WEB → APP</span>
+        <div class="row__body"><h3>Partner offers feed in loyalty</h3><p>Led development and testing of a new offers feed, on the website first and then the app, built with loyalty marketing and product and technology. I also contributed to discovery for the new loyalty scheme.</p></div>
+        <span class="row__co">H&amp;B</span>
+      </li>
+
+      <li class="row" data-co="ms">
+        <span class="row__fig">SHELVED</span>
+        <div class="row__body"><h3>Sparks Plus, a paid membership tier</h3><p>Led the external research, built a proof of concept and tested it in market. When it missed the financial targets, I made the data-backed call to stop. The result I'm proudest of is the one that isn't on the shelf.</p></div>
+        <span class="row__co">M&amp;S</span>
+      </li>
+      <li class="row" data-co="ms">
+        <span class="row__fig">+5%</span>
+        <div class="row__body"><h3>Customer identity data captured in Sparks</h3><p>From a new profile builder and preference centre.</p></div>
+        <span class="row__co">M&amp;S</span>
+      </li>
+      <li class="row" data-co="ms">
+        <span class="row__fig">−3%</span>
+        <div class="row__body"><h3>Checkout bounce rate</h3><p>A/B testing on the critical payment flows.</p></div>
+        <span class="row__co">M&amp;S</span>
+      </li>
+    </ol>
+    <button type="button" class="more" id="ledgerMore" hidden>Show all results</button>
   </div>
 </section>
 
@@ -180,142 +327,6 @@
   </div>
 </section>
 
-<!-- ============ RECORD: TIMELINE + LEDGER ============ -->
-<section class="record" id="record" data-nav="light" aria-labelledby="record-title">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="kicker">The record</p>
-      <h2 id="record-title" class="display">Four jobs, one habit.</h2>
-      <p class="sec-head__p">Find where customers drop off, decide what to fix first, prove it with data. Pick a job to filter the results.</p>
-    </div>
-
-    <div class="timeline" role="tablist" aria-label="Filter results by employer" id="timeline">
-      <button type="button" role="tab" class="tl tl--all" data-co="all" aria-selected="true">
-        <span class="tl__name">Everything</span>
-        <span class="tl__dates">2017 → now</span>
-      </button>
-      <button type="button" role="tab" class="tl tl--is" data-co="is" aria-selected="false" style="--w:48">
-        <span class="tl__name">Interactive Schools</span>
-        <span class="tl__dates">2017 – 2020</span>
-      </button>
-      <button type="button" role="tab" class="tl tl--ms" data-co="ms" aria-selected="false" style="--w:20">
-        <span class="tl__name">M&amp;S</span>
-        <span class="tl__dates">2020 – 2022</span>
-      </button>
-      <button type="button" role="tab" class="tl tl--hb" data-co="hb" aria-selected="false" style="--w:18">
-        <span class="tl__name">Holland &amp; Barrett</span>
-        <span class="tl__dates">2022 – 2024</span>
-      </button>
-      <button type="button" role="tab" class="tl tl--tui" data-co="tui" aria-selected="false" style="--w:33">
-        <span class="tl__name">TUI</span>
-        <span class="tl__dates">2024 – now</span>
-      </button>
-    </div>
-
-    <div class="role" id="rolePanel" aria-live="polite">
-      <p class="role__title" id="roleTitle">Product management, from web delivery to growth</p>
-      <p class="role__text" id="roleText">Eighteen results across four employers. Estimated figures are marked as estimates; test results are measured lifts from A/B tests.</p>
-    </div>
-
-    <ol class="ledger" id="ledger">
-      <li class="row" data-co="tui">
-        <span class="row__fig">€6m+</span>
-        <div class="row__body"><h3>Estimated margin benefit across 24 initiatives</h3><p>A roadmap of page migrations, A/B tests and answer engine optimisation on the destination and holiday pages millions of customers land on. Estimated, not booked.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
-        <span class="row__fig">+13.2%</span>
-        <div class="row__body"><h3>Customers entering the booking flow</h3><p>From migrating UK holiday type pages (say, all inclusive holidays to Spain) onto TUI's new web platform. The biggest single contributor to the roadmap's estimated margin.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
-        <span class="row__fig">+14.7%</span>
-        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>The same migration work, on river cruise pages.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
-        <span class="row__fig">+12.3%</span>
-        <div class="row__body"><h3>Destination page to hotel page, UK mobile</h3><p>Moving accommodation cards higher up the page. +6.0% in the Nordics.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
-        <span class="row__fig">+6.3%</span>
-        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>A collapsed search panel on mobile. Found through continuous discovery: customer research, analytics, behaviour data and old test results.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
-        <span class="row__fig">+6.2%</span>
-        <div class="row__body"><h3>More customers progressing to a holiday page</h3><p>From a new static page template launched across regions. SEO ranking improved by 0.7.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
-        <span class="row__fig">+8.7pts</span>
-        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>Working with the AI team to use LLMs for answer engine optimisation, so TUI shows up in AI-generated answers as well as search. UK All Inclusive visibility rose 5 points.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
-        <span class="row__fig">€247k</span>
-        <div class="row__body"><h3>Estimated saving in paid map lookups</h3><p>Replaced live maps with a static image on UK and Nordic pages. Small trade-off, clear return.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
-        <span class="row__fig">0 → 1</span>
-        <div class="row__body"><h3>Page-level A/B testing, built from scratch</h3><p>So a major redesign could be tested against the legacy page before anything rolled out.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-
-      <li class="row" data-co="hb">
-        <span class="row__fig">£829k</span>
-        <div class="row__body"><h3>Annual customer value</h3><p>From unifying customer identity and loyalty accounts at sign-up: one membership journey, online and in store.</p></div>
-        <span class="row__co">H&amp;B</span>
-      </li>
-      <li class="row" data-co="hb">
-        <span class="row__fig">£50k</span>
-        <div class="row__body"><h3>A year saved in customer service costs</h3><p>An account chat widget that automated the common queries.</p></div>
-        <span class="row__co">H&amp;B</span>
-      </li>
-      <li class="row" data-co="hb">
-        <span class="row__fig">−10%</span>
-        <div class="row__body"><h3>Monthly customer service contacts</h3><p>Worked with customer service to find and remove pain points in the online account journey.</p></div>
-        <span class="row__co">H&amp;B</span>
-      </li>
-      <li class="row" data-co="hb">
-        <span class="row__fig">WEB → APP</span>
-        <div class="row__body"><h3>Partner offers feed in loyalty</h3><p>Led development and testing of a new offers feed, on the website first and then the app, built with loyalty marketing and product and technology. I also contributed to discovery for the new loyalty scheme.</p></div>
-        <span class="row__co">H&amp;B</span>
-      </li>
-
-      <li class="row" data-co="ms">
-        <span class="row__fig">SHELVED</span>
-        <div class="row__body"><h3>Sparks Plus, a paid membership tier</h3><p>Led the external research, built a proof of concept and tested it in market. When it missed the financial targets, I made the data-backed call to stop. The result I'm proudest of is the one that isn't on the shelf.</p></div>
-        <span class="row__co">M&amp;S</span>
-      </li>
-      <li class="row" data-co="ms">
-        <span class="row__fig">+5%</span>
-        <div class="row__body"><h3>Customer identity data captured in Sparks</h3><p>From a new profile builder and preference centre.</p></div>
-        <span class="row__co">M&amp;S</span>
-      </li>
-      <li class="row" data-co="ms">
-        <span class="row__fig">−3%</span>
-        <div class="row__body"><h3>Checkout bounce rate</h3><p>A/B testing on the critical payment flows.</p></div>
-        <span class="row__co">M&amp;S</span>
-      </li>
-
-      <li class="row" data-co="is">
-        <span class="row__fig">50+</span>
-        <div class="row__body"><h3>Websites launched a year</h3><p>Leading the team that designed, built and launched ecommerce and content sites for schools, in a £2m revenue business.</p></div>
-        <span class="row__co">Interactive Schools</span>
-      </li>
-      <li class="row" data-co="is">
-        <span class="row__fig">−50%</span>
-        <div class="row__body"><h3>Bugs</h3><p>New testing scripts and process changes, which let the company scale. Also introduced SEO standards and client reporting.</p></div>
-        <span class="row__co">Interactive Schools</span>
-      </li>
-    </ol>
-    <button type="button" class="more" id="ledgerMore" hidden>Show all results</button>
-  </div>
-</section>
-
 <!-- ============ ABOUT ============ -->
 <section class="about" id="about" data-nav="light" aria-labelledby="about-title">
   <div class="wrap about__grid">
@@ -326,7 +337,7 @@
       <p class="kicker">About</p>
       <h2 id="about-title" class="display">Analyst by habit. Art by background.</h2>
       <p>I work on how customers find a brand, sign up and come back. I run discovery to find where a journey breaks, then test and ship the fix, and I'm happiest when the answer comes from customers and data rather than opinion.</p>
-      <p>Before product management I worked in ecommerce and web delivery, on the agency and the client side: product information, checkout management, launching sites. So I know how digital products are really built, run and sold, and the discovery work I do is grounded in how things actually ship.</p>
+      <p>Before product management I worked in ecommerce and web delivery, on the agency and the client side: product information, checkout management, and leading the team that launched 50+ websites a year at Interactive Schools. So I know how digital products are really built, run and sold, and the discovery work I do is grounded in how things actually ship.</p>
       <p>I come from an art background, which is why I care how things look and feel, and why this site isn't a template.</p>
       <div class="looking">
         <p class="looking__t">What I'm looking for</p>

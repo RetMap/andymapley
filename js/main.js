@@ -82,8 +82,8 @@
 
   const roles = {
     all: [
-      'Product management, from web delivery to growth',
-      'Eighteen results across four employers. Estimates are marked as estimates; test results are measured lifts from A/B tests.'
+      'Product management, 2020 to now',
+      'Sixteen results across three product roles. Estimates are marked as estimates; test results are measured lifts from A/B tests.'
     ],
     tui: [
       'Digital Product Manager · TUI · April 2024 to now',
@@ -97,10 +97,6 @@
       'Product Manager, Loyalty · Marks & Spencer · Dec 2020 to Aug 2022',
       'Product Manager for Sparks loyalty, and before that for the Payments and Subscriptions squads. Product lead for loyalty marketing campaigns and experiments.'
     ],
-    is: [
-      'Lead Digital Experience Manager · Interactive Schools · 2017 to 2020',
-      'Led the team that designed, built and launched ecommerce and content websites for schools. This is where I learned how digital products get made, and where they break.'
-    ]
   };
 
   function render() {
@@ -132,6 +128,13 @@
   });
   moreBtn.addEventListener('click', () => { expanded = !expanded; render(); });
   render();
+
+  document.querySelectorAll('[data-jump]').forEach(a => {
+    a.addEventListener('click', () => {
+      const tab = tabs.find(t => t.dataset.co === a.dataset.jump);
+      if (tab) tab.click();
+    });
+  });
 
   /* ---------- pixel canvas ---------- */
   const pc = document.getElementById('pixCanvas');

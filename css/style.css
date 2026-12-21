@@ -102,7 +102,7 @@ ul, ol { padding: 0; list-style: none; }
 .nav.is-yellow { background: var(--yellow); color: var(--ink); box-shadow: 0 1px 0 rgba(11,11,20,.15); }
 .nav.is-yellow .nav__cta, .nav.is-light .nav__cta { background: var(--blue); color: var(--white); }
 @media (max-width: 720px) {
-  .nav__links a:not(.nav__cta) { display: none; }
+  .nav__links a:not(.nav__cta):not(.nav__cv) { display: none; }
 }
 
 /* ---------- buttons ---------- */
@@ -131,6 +131,7 @@ ul, ol { padding: 0; list-style: none; }
   max-width: none;
 }
 .hero__copy { max-width: 880px; justify-self: end; width: 100%; }
+.hero__side { min-width: 0; }
 .status {
   display: inline-flex; align-items: center; gap: 10px;
   font-size: .82rem; font-weight: 600; font-stretch: 105%;
@@ -199,10 +200,16 @@ ul, ol { padding: 0; list-style: none; }
 .readout__lbl { display: block; white-space: nowrap; font-size: .72rem; font-weight: 600; margin-top: 6px; opacity: .8; }
 .readout__msg { flex: 1 1 160px; font-size: .78rem; line-height: 1.35; opacity: .8; }
 
+.funnel__note { font-size: .72rem; font-weight: 600; letter-spacing: .02em; opacity: .8; margin: 6px 0 12px; }
+
+/* Small screens: headline, then experience, then the funnel game. */
 @media (max-width: 980px) {
-  .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 96px; }
-  .hero__copy { justify-self: start; }
-  .funnel { justify-self: start; max-width: 560px; }
+  .top { display: flex; flex-direction: column; }
+  .hero { display: contents; }
+  .hero__copy { order: 1; justify-self: auto; max-width: none; background: var(--blue); padding: 96px var(--pad) 40px; }
+  .xp { order: 2; }
+  .hero__side { order: 3; background: var(--blue); padding: 44px var(--pad) 56px; }
+  .funnel { max-width: 560px; }
 }
 
 /* ---------- section heads ---------- */
@@ -398,3 +405,17 @@ ul, ol { padding: 0; list-style: none; }
   .xp__list a { padding: 18px var(--pad); }
   .xp__go { display: none; }
 }
+
+.xp__scope { font-size: .85rem; line-height: 1.35; margin-top: 8px; color: #3a3a46; max-width: 34ch; }
+@media (max-width: 800px) { .xp__scope { margin-top: 4px; max-width: none; } }
+
+/* tools and qualifications */
+.stack { margin-top: 28px; border-top: 2.5px solid var(--ink); }
+.stack div { display: grid; grid-template-columns: 9.5em 1fr; gap: 6px 18px; padding: 11px 0; border-bottom: 1.5px solid var(--line); }
+.stack dt { font-weight: 800; font-stretch: 85%; text-transform: uppercase; font-size: .85rem; letter-spacing: .04em; padding-top: 2px; }
+.stack dd { margin: 0; font-size: .97rem; }
+@media (max-width: 520px) { .stack div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* contact buttons */
+.hello__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.nav__cv { font-weight: 700; }

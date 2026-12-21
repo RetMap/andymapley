@@ -10,6 +10,11 @@
 <meta property="og:title" content="Andy Mapley · Product Manager">
 <meta property="og:description" content="I find where customers drop off, and fix it. Play with the experiments behind the results.">
 <meta property="og:url" content="https://retmap.github.io/andymapley/">
+<meta property="og:image" content="https://retmap.github.io/andymapley/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Andy Mapley, product manager. I find where customers drop off and fix it.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232335ff'/%3E%3Cpath d='M12 16h40L38 34v14l-12 6V34z' fill='%23ffd60a'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -25,6 +30,7 @@
     <a href="#work">Work</a>
     <a href="#about">About</a>
     <a href="#shelf">Shelf</a>
+    <a href="Andy-Mapley-CV.pdf" class="nav__cv" target="_blank" rel="noopener">CV</a>
     <a href="#hello" class="nav__cta">Say hello</a>
   </nav>
 </header>
@@ -32,9 +38,10 @@
 <main id="top">
 
 <!-- ============ HERO ============ -->
+<div class="top">
 <section class="hero" data-nav="blue" aria-labelledby="hero-title">
-  <div class="hero__copy">
-    <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to my next role · London · hybrid or remote</p>
+  <div class="hero__copy" data-nav="blue">
+    <p class="status"><span class="status__dot" aria-hidden="true"></span>Available from 19 March · London · hybrid or remote</p>
     <h1 id="hero-title" class="hero__title">
       <span>I find where</span>
       <span>customers</span>
@@ -43,12 +50,13 @@
     </h1>
     <p class="hero__sub">I'm Andy Mapley, a product manager for acquisition and retention growth. Ten-plus years in digital, most recently at TUI, Holland &amp; Barrett and M&amp;S. Discovery to find the leak, experiments to prove the fix.</p>
     <div class="hero__actions">
-      <a class="btn btn--yellow" href="#record">See my experience</a>
-      <a class="btn btn--line" href="#work">Play with the work</a>
+      <a class="btn btn--yellow" href="Andy-Mapley-CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a>
+      <a class="btn btn--line" href="#record">See my experience</a>
       <a class="btn btn--line" href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
   </div>
 
+  <div class="hero__side" data-nav="blue">
   <div class="funnel" id="funnel">
     <div class="funnel__head">
       <span class="funnel__title">Fix the funnel</span>
@@ -59,6 +67,7 @@
       <canvas id="funnelCanvas" aria-hidden="true"></canvas>
       <div class="funnel__hotspots" id="hotspots" aria-hidden="true"></div>
     </div>
+    <p class="funnel__note">Simulated traffic. The three fixes are real.</p>
     <ul class="funnel__list" id="leakList">
       <li><button type="button" class="leak" data-gate="0" aria-pressed="false">
         <span class="leak__n">01</span>
@@ -90,6 +99,7 @@
       <p class="readout__msg" id="rateMsg">Illustrative simulation. The three fixes are real; the traffic is not.</p>
     </div>
   </div>
+  </div>
 </section>
 
 
@@ -100,22 +110,26 @@
       <span class="xp__co">TUI</span>
       <span class="xp__role">Digital Product Manager, Acquisition &amp; AEO</span>
       <span class="xp__dates">Apr 2024 – now</span>
+      <span class="xp__scope">24 initiatives across the UK, Ireland, Netherlands, Nordics and DACH</span>
       <span class="xp__go" aria-hidden="true">See results ↓</span>
     </a></li>
     <li><a href="#record" data-jump="hb">
       <span class="xp__co">Holland &amp; Barrett</span>
       <span class="xp__role">Product Manager, Customer &amp; Loyalty</span>
       <span class="xp__dates">Aug 2022 – Feb 2024</span>
+      <span class="xp__scope">Led the account, loyalty and subscriptions squad</span>
       <span class="xp__go" aria-hidden="true">See results ↓</span>
     </a></li>
     <li><a href="#record" data-jump="ms">
       <span class="xp__co">Marks &amp; Spencer</span>
       <span class="xp__role">Product Manager, Loyalty</span>
       <span class="xp__dates">Dec 2020 – Aug 2022</span>
+      <span class="xp__scope">Sparks loyalty, a paid membership tier, payments and subscriptions</span>
       <span class="xp__go" aria-hidden="true">See results ↓</span>
     </a></li>
   </ul>
 </section>
+</div>
 
 <!-- ============ RECORD: TIMELINE + LEDGER ============ -->
 <section class="record" id="record" data-nav="light" aria-labelledby="record-title">
@@ -131,17 +145,17 @@
         <span class="tl__name">All roles</span>
         <span class="tl__dates">2020 → now</span>
       </button>
-      <button type="button" role="tab" class="tl tl--ms" data-co="ms" aria-selected="false" style="--w:20">
-        <span class="tl__name">M&amp;S</span>
-        <span class="tl__dates">2020 – 2022</span>
+      <button type="button" role="tab" class="tl tl--tui" data-co="tui" aria-selected="false" style="--w:33">
+        <span class="tl__name">TUI</span>
+        <span class="tl__dates">2024 – now</span>
       </button>
       <button type="button" role="tab" class="tl tl--hb" data-co="hb" aria-selected="false" style="--w:18">
         <span class="tl__name">Holland &amp; Barrett</span>
         <span class="tl__dates">2022 – 2024</span>
       </button>
-      <button type="button" role="tab" class="tl tl--tui" data-co="tui" aria-selected="false" style="--w:33">
-        <span class="tl__name">TUI</span>
-        <span class="tl__dates">2024 – now</span>
+      <button type="button" role="tab" class="tl tl--ms" data-co="ms" aria-selected="false" style="--w:20">
+        <span class="tl__name">M&amp;S</span>
+        <span class="tl__dates">2020 – 2022</span>
       </button>
     </div>
 
@@ -151,14 +165,19 @@
     </div>
 
     <ol class="ledger" id="ledger">
-      <li class="row" data-co="tui">
+      <li class="row" data-lead data-co="tui">
         <span class="row__fig">€6m+</span>
         <div class="row__body"><h3>Estimated margin benefit across 24 initiatives</h3><p>A roadmap of page migrations, A/B tests and answer engine optimisation on the destination and holiday pages millions of customers land on. Estimated, not booked.</p></div>
         <span class="row__co">TUI</span>
       </li>
-      <li class="row" data-co="tui">
+      <li class="row" data-lead data-co="tui">
         <span class="row__fig">+13.2%</span>
         <div class="row__body"><h3>Customers entering the booking flow</h3><p>From migrating UK holiday type pages (say, all inclusive holidays to Spain) onto TUI's new web platform. The biggest single contributor to the roadmap's estimated margin.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-lead data-co="tui">
+        <span class="row__fig">+8.7pts</span>
+        <div class="row__body"><h3>Answer engine optimisation: more customers going on to select a holiday</h3><p>Working with the AI team to use LLMs for answer engine optimisation, so TUI shows up in AI-generated answers as well as search. UK All Inclusive visibility rose 5 points.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
@@ -182,27 +201,22 @@
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
-        <span class="row__fig">+8.7pts</span>
-        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>Working with the AI team to use LLMs for answer engine optimisation, so TUI shows up in AI-generated answers as well as search. UK All Inclusive visibility rose 5 points.</p></div>
-        <span class="row__co">TUI</span>
-      </li>
-      <li class="row" data-co="tui">
         <span class="row__fig">€247k</span>
         <div class="row__body"><h3>Estimated saving in paid map lookups</h3><p>Replaced live maps with a static image on UK and Nordic pages. Small trade-off, clear return.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
         <span class="row__fig">0 → 1</span>
-        <div class="row__body"><h3>Page-level A/B testing, built from scratch</h3><p>So a major redesign could be tested against the legacy page before anything rolled out.</p></div>
+        <div class="row__body"><h3>Product owner for in-house page-level A/B testing</h3><p>Set up from nothing, so a major redesign could be tested against the legacy page before anything rolled out.</p></div>
         <span class="row__co">TUI</span>
       </li>
 
-      <li class="row" data-co="hb">
+      <li class="row" data-lead data-co="hb">
         <span class="row__fig">£829k</span>
         <div class="row__body"><h3>Annual customer value</h3><p>From unifying customer identity and loyalty accounts at sign-up: one membership journey, online and in store.</p></div>
         <span class="row__co">H&amp;B</span>
       </li>
-      <li class="row" data-co="hb">
+      <li class="row" data-lead data-co="hb">
         <span class="row__fig">£50k</span>
         <div class="row__body"><h3>A year saved in customer service costs</h3><p>An account chat widget that automated the common queries.</p></div>
         <span class="row__co">H&amp;B</span>
@@ -218,7 +232,7 @@
         <span class="row__co">H&amp;B</span>
       </li>
 
-      <li class="row" data-co="ms">
+      <li class="row" data-lead data-co="ms">
         <span class="row__fig">SHELVED</span>
         <div class="row__body"><h3>Sparks Plus, a paid membership tier</h3><p>Led the external research, built a proof of concept and tested it in market. When it missed the financial targets, I made the data-backed call to stop. The result I'm proudest of is the one that isn't on the shelf.</p></div>
         <span class="row__co">M&amp;S</span>
@@ -228,7 +242,7 @@
         <div class="row__body"><h3>Customer identity data captured in Sparks</h3><p>From a new profile builder and preference centre.</p></div>
         <span class="row__co">M&amp;S</span>
       </li>
-      <li class="row" data-co="ms">
+      <li class="row" data-lead data-co="ms">
         <span class="row__fig">−3%</span>
         <div class="row__body"><h3>Checkout bounce rate</h3><p>A/B testing on the critical payment flows.</p></div>
         <span class="row__co">M&amp;S</span>
@@ -337,15 +351,22 @@
       <p class="kicker">About</p>
       <h2 id="about-title" class="display">Analyst by habit. Art by background.</h2>
       <p>I work on how customers find a brand, sign up and come back. I run discovery to find where a journey breaks, then test and ship the fix, and I'm happiest when the answer comes from customers and data rather than opinion.</p>
-      <p>Before product management I worked in ecommerce and web delivery, on the agency and the client side: product information, checkout management, and leading the team that launched 50+ websites a year at Interactive Schools. So I know how digital products are really built, run and sold, and the discovery work I do is grounded in how things actually ship.</p>
+      <p>Before product management I spent eight years in ecommerce and web delivery: product content on M&amp;S.com, website operations for Kaspersky's international sites at Digital River, then leading the team that launched 50+ websites a year at Interactive Schools. So I know how digital products are really built, run and sold, and the discovery work I do is grounded in how things actually ship.</p>
       <p>I come from an art background, which is why I care how things look and feel, and why this site isn't a template.</p>
       <div class="looking">
         <p class="looking__t">What I'm looking for</p>
-        <p>A smaller, faster-moving business where I can own acquisition or retention end to end, and keep learning. Product Manager or Senior Product Manager. Based in London.</p>
+        <p>A smaller, faster-moving business where I can own acquisition or retention end to end, and keep learning. Product Manager or Senior Product Manager. Based in London, available from 19 March 2027.</p>
       </div>
       <ul class="chips" aria-label="Strengths">
         <li>Discovery &amp; research</li><li>Experimentation</li><li>Acquisition</li><li>Retention &amp; loyalty</li><li>Answer engine optimisation</li><li>0 → 1 products</li>
       </ul>
+      <dl class="stack" aria-label="Tools and qualifications">
+        <div><dt>Testing</dt><dd>Adobe Target, in-house A/B testing platform</dd></div>
+        <div><dt>Analytics</dt><dd>Adobe Analytics, Quantum Metric</dd></div>
+        <div><dt>Design &amp; delivery</dt><dd>Figma, Jira, Confluence, Contentful</dd></div>
+        <div><dt>AI</dt><dd>Claude, Copilot, Amazon Kiro, Amazon Quick</dd></div>
+        <div><dt>Qualifications</dt><dd>Reforge, Mastering Product Management. BA Multimedia (2:1), Nottingham Trent University</dd></div>
+      </dl>
     </div>
   </div>
 </section>
@@ -395,9 +416,14 @@
 <section class="hello" id="hello" data-nav="blue" aria-labelledby="hello-title">
   <div class="wrap">
     <h2 id="hello-title" class="hello__title">
-      <a href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">Say hello<span aria-hidden="true"> ↗</span></a>
+      <a href="#contact" data-mail>Say hello<span aria-hidden="true"> ↗</span></a>
     </h2>
-    <p class="hello__p">Hiring for acquisition, growth or retention? I'd like to hear about it. LinkedIn is the best way to reach me.</p>
+    <p class="hello__p">Hiring for acquisition, growth or retention? I'd like to hear about it. Available from 19 March 2027.</p>
+    <div class="hello__actions" id="contact">
+      <a class="btn btn--yellow" href="#contact" data-mail>Email <span data-mail-text>andrewmapley [at] hotmail.com</span></a>
+      <a class="btn btn--line" href="Andy-Mapley-CV.pdf" target="_blank" rel="noopener">View CV (PDF)</a>
+      <a class="btn btn--line" href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
 
     <div class="pixels">
       <div class="pixels__bar">
@@ -417,6 +443,8 @@
   <footer class="foot">
     <span>© 2026 Andy Mapley · London</span>
     <span class="foot__links">
+      <a href="#contact" data-mail>Email</a>
+      <a href="Andy-Mapley-CV.pdf" target="_blank" rel="noopener">CV</a>
       <a href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a href="https://github.com/RetMap" target="_blank" rel="noopener noreferrer">GitHub</a>
     </span>

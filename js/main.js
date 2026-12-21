@@ -86,7 +86,7 @@
       'Sixteen results across three product roles. Estimates are marked as estimates; test results are measured lifts from A/B tests.'
     ],
     tui: [
-      'Digital Product Manager · TUI · April 2024 to now',
+      'Digital Product Manager, Acquisition & AEO · TUI · April 2024 to now',
       'Own acquisition performance for the destination and holiday pages that customers land on from search, paid and direct. 24 initiatives across page migrations, tests and answer engine optimisation, in the UK, Ireland, Netherlands, Nordics and DACH.'
     ],
     hb: [

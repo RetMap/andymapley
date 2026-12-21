@@ -1,1402 +1,431 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Andy Mapley — Product Manager</title>
-    <meta name="description" content="Andy Mapley — Product Manager specialising in 0→1 product, discovery and AI-enabled experiences. Previously TUI, Holland & Barrett, M&S.">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --paper:      #f2ece0;
-            --paper-warm: #ece4d2;
-            --ink:         #141414;
-            --ink-soft:    #2a2a2a;
-            --muted:       #6b6459;
-            --rule:        #1414141a;
-            --accent:      #ff3d00;
-            --accent-soft: #ffe2d6;
-            --liverpool:   #c8102e;
-            --night:       #0d0d0d;
-            --night-soft:  #1a1a1a;
-
-            --f-display: 'Instrument Serif', 'Times New Roman', serif;
-            --f-body:    'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
-            --f-mono:    'JetBrains Mono', 'Courier New', monospace;
-
-            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-            --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--f-body);
-            background: var(--paper);
-            color: var(--ink);
-            line-height: 1.5;
-            font-size: 16px;
-            -webkit-font-smoothing: antialiased;
-            overflow-x: hidden;
-            position: relative;
-        }
-
-        /* Grain texture overlay */
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 100;
-            opacity: 0.35;
-            mix-blend-mode: multiply;
-            background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.08 0 0 0 0 0.08 0 0 0 0.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-        }
-
-        ::selection { background: var(--accent); color: var(--paper); }
-
-        a { color: inherit; text-decoration: none; }
-
-        img { max-width: 100%; display: block; }
-
-        /* --- Layout scaffolding --- */
-        .shell { width: 100%; padding: 0 clamp(20px, 4vw, 48px); }
-        .inner { max-width: 1400px; margin: 0 auto; }
-
-        /* --- Top navigation bar --- */
-        .topbar {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 50;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px clamp(20px, 4vw, 48px);
-            font-family: var(--f-mono);
-            font-size: 0.75rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            mix-blend-mode: difference;
-            color: var(--paper);
-        }
-        .topbar .dot {
-            display: inline-block;
-            width: 8px; height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            margin-right: 10px;
-            vertical-align: middle;
-            animation: pulse 2s var(--ease-in-out) infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); opacity: 1; }
-            50% { transform: scale(1.4); opacity: 0.6; }
-        }
-        .topbar-right { display: flex; gap: 24px; }
-        .topbar-right a { transition: opacity 0.2s; }
-        .topbar-right a:hover { opacity: 0.5; }
-        @media (max-width: 700px) {
-            .topbar-right a:not(.nav-connect) { display: none; }
-        }
-
-        /* --- HERO --- */
-        .hero {
-            min-height: 100vh;
-            padding: 120px clamp(20px, 4vw, 48px) 60px;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr auto;
-            grid-template-rows: auto auto;
-            gap: 30px 40px;
-            align-items: end;
-            max-width: 1400px;
-            margin: 0 auto;
-            width: 100%;
-        }
-
-        .eyebrow {
-            font-family: var(--f-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--muted);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .eyebrow::before {
-            content: '';
-            width: 28px; height: 1px;
-            background: var(--ink);
-        }
-
-        .hero-eyebrow {
-            grid-column: 1 / -1;
-            animation: fadeUp 0.9s var(--ease-out) both;
-        }
-
-        .name-block { grid-column: 1; }
-
-        .name-block .greeting {
-            font-family: var(--f-body);
-            font-size: clamp(1rem, 1.4vw, 1.2rem);
-            color: var(--muted);
-            margin-bottom: 14px;
-            font-weight: 400;
-            overflow: hidden;
-        }
-        .name-block .greeting span {
-            display: inline-block;
-            animation: slideUp 1s var(--ease-out) 0.1s both;
-        }
-
-        .name {
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-size: clamp(3.2rem, 13vw, 11rem);
-            line-height: 0.92;
-            letter-spacing: -0.025em;
-            color: var(--ink);
-        }
-
-        .name .line { display: block; overflow: hidden; padding-bottom: 0.14em; }
-        .name .line span {
-            display: inline-block;
-            transform: translateY(110%);
-            animation: slideUp 1.1s var(--ease-out) both;
-        }
-        .name .line:nth-child(1) span { animation-delay: 0.25s; }
-        .name .line:nth-child(2) span { animation-delay: 0.4s; }
-        .name em {
-            font-style: italic;
-            font-weight: 400;
-            color: var(--accent);
-        }
-
-        .role-tag {
-            grid-column: 1;
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            font-family: var(--f-mono);
-            font-size: 0.85rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 10px 18px;
-            border: 1px solid var(--ink);
-            border-radius: 100px;
-            background: transparent;
-            margin-top: 28px;
-            justify-self: start;
-            opacity: 0;
-            animation: fadeUp 1s var(--ease-out) 0.9s forwards;
-        }
-        .role-tag::before {
-            content: '';
-            width: 6px; height: 6px;
-            background: var(--accent);
-            border-radius: 50%;
-        }
-
-        .portrait-wrap {
-            grid-column: 2;
-            grid-row: 2 / 4;
-            position: relative;
-            justify-self: end;
-            align-self: end;
-            opacity: 0;
-            animation: fadeInScale 1.3s var(--ease-out) 0.6s forwards;
-        }
-        .portrait-wrap img {
-            width: clamp(150px, 22vw, 260px);
-            height: clamp(180px, 28vw, 320px);
-            object-fit: cover;
-            border-radius: 8px;
-            filter: grayscale(30%) contrast(1.05);
-            transform: rotate(2deg);
-            transition: transform 0.6s var(--ease-out), filter 0.6s var(--ease-out);
-        }
-        .portrait-wrap:hover img {
-            transform: rotate(0deg) scale(1.02);
-            filter: grayscale(0%) contrast(1.1);
-        }
-        .portrait-wrap::after {
-            content: '★';
-            position: absolute;
-            top: -18px; right: -18px;
-            width: 52px; height: 52px;
-            border-radius: 50%;
-            background: var(--accent);
-            color: var(--paper);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            animation: spinSlow 14s linear infinite;
-        }
-        @keyframes spinSlow { to { transform: rotate(360deg); } }
-
-        .hero-footer {
-            position: absolute;
-            bottom: 30px;
-            left: clamp(20px, 4vw, 48px);
-            right: clamp(20px, 4vw, 48px);
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            font-family: var(--f-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--muted);
-            opacity: 0;
-            animation: fadeUp 1s var(--ease-out) 1.4s forwards;
-        }
-        .hero-footer .scroll-hint {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 6px;
-        }
-        .hero-footer .scroll-hint .arrow {
-            width: 1px; height: 30px;
-            background: var(--ink);
-            position: relative;
-            overflow: hidden;
-        }
-        .hero-footer .scroll-hint .arrow::after {
-            content: '';
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 50%;
-            background: var(--accent);
-            animation: scrollDown 1.8s var(--ease-in-out) infinite;
-        }
-        @keyframes scrollDown {
-            0% { top: -100%; }
-            100% { top: 200%; }
-        }
-
-        @media (max-width: 700px) {
-            .hero-grid { grid-template-columns: 1fr; }
-            .portrait-wrap {
-                grid-column: 1;
-                grid-row: auto;
-                justify-self: start;
-                order: -1;
-                margin-bottom: 20px;
-            }
-            .portrait-wrap img {
-                width: 120px;
-                height: 140px;
-            }
-            .hero-footer { position: static; margin-top: 40px; }
-        }
-
-        /* --- Marquee (moving ticker) --- */
-        .marquee {
-            overflow: hidden;
-            border-top: 1px solid var(--ink);
-            border-bottom: 1px solid var(--ink);
-            background: var(--ink);
-            color: var(--paper);
-            padding: 18px 0;
-            white-space: nowrap;
-        }
-        .marquee-track {
-            display: inline-flex;
-            gap: 48px;
-            animation: marquee 40s linear infinite;
-            font-family: var(--f-display);
-            font-style: italic;
-            font-weight: 400;
-            font-size: clamp(1.6rem, 3.2vw, 2.6rem);
-            letter-spacing: -0.01em;
-        }
-        .marquee-track span { display: inline-flex; align-items: center; gap: 48px; }
-        .marquee-track .dot-sep {
-            display: inline-block;
-            width: 10px; height: 10px;
-            background: var(--accent);
-            border-radius: 50%;
-        }
-        @keyframes marquee {
-            to { transform: translateX(-50%); }
-        }
-
-        /* --- Section foundations --- */
-        section[data-section] {
-            padding: clamp(80px, 12vh, 140px) clamp(20px, 4vw, 48px);
-            position: relative;
-        }
-
-        .section-head {
-            display: grid;
-            grid-template-columns: 180px 1fr;
-            gap: 40px;
-            margin-bottom: 60px;
-            align-items: start;
-        }
-        .section-head .index {
-            font-family: var(--f-mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--muted);
-            padding-top: 12px;
-            border-top: 1px solid var(--ink);
-        }
-        .section-head h2 {
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-size: clamp(2.4rem, 6.5vw, 5.2rem);
-            line-height: 0.95;
-            letter-spacing: -0.03em;
-        }
-        .section-head h2 em {
-            font-style: italic;
-            color: var(--accent);
-        }
-        @media (max-width: 700px) {
-            .section-head { grid-template-columns: 1fr; gap: 20px; }
-        }
-
-        /* --- Career section: two-column editorial layout --- */
-        .career-layout {
-            display: grid;
-            grid-template-columns: 1fr 1.05fr;
-            gap: clamp(40px, 6vw, 100px);
-            align-items: start;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-        .career-intro { position: relative; }
-        .career-intro .index {
-            font-family: var(--f-mono);
-            font-size: 0.8rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--muted);
-            padding-top: 12px;
-            border-top: 1px solid var(--ink);
-            margin-bottom: 28px;
-            display: inline-block;
-            min-width: 140px;
-        }
-        .career-intro h2 {
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-size: clamp(2.6rem, 7vw, 6rem);
-            line-height: 0.95;
-            letter-spacing: -0.03em;
-            margin-bottom: 40px;
-            padding-bottom: 0.12em;
-        }
-        .career-intro h2 em { font-style: italic; color: var(--accent); }
-
-        .companies-list {
-            list-style: none;
-            padding: 0;
-            margin-top: 40px;
-            border-top: 1px solid var(--rule);
-        }
-        .companies-list li {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-            padding: 18px 0;
-            border-bottom: 1px solid var(--rule);
-            font-family: var(--f-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ink);
-            transition: padding 0.4s var(--ease-out), color 0.3s;
-        }
-        .companies-list li:hover { padding-left: 12px; color: var(--accent); }
-        .companies-list .co-meta {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            min-width: 0;
-        }
-        .companies-list .co {
-            font-family: var(--f-display);
-            font-size: 1.4rem;
-            text-transform: none;
-            letter-spacing: -0.01em;
-            font-weight: 400;
-            line-height: 1.1;
-        }
-        .companies-list .role {
-            font-family: var(--f-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--muted);
-            font-weight: 400;
-            line-height: 1.4;
-        }
-        .companies-list li:hover .role { color: var(--accent); opacity: 0.75; }
-        .companies-list .yr {
-            color: var(--muted);
-            flex-shrink: 0;
-            white-space: nowrap;
-        }
-        .companies-list .current .co::before {
-            content: '';
-            display: inline-block;
-            width: 8px; height: 8px;
-            background: var(--accent);
-            border-radius: 50%;
-            margin-right: 12px;
-            vertical-align: middle;
-            animation: pulse 2s var(--ease-in-out) infinite;
-        }
-
-        .career-body {
-            font-family: var(--f-body);
-            font-size: clamp(1.05rem, 1.3vw, 1.2rem);
-            line-height: 1.6;
-            color: var(--ink-soft);
-            font-weight: 400;
-        }
-        .career-body p { margin-bottom: 1.4em; }
-        .career-body p:first-child::first-letter {
-            font-family: var(--f-display);
-            font-size: 5rem;
-            font-weight: 400;
-            float: left;
-            line-height: 0.85;
-            margin: 8px 14px -4px 0;
-            color: var(--accent);
-            font-style: italic;
-        }
-        .career-body b {
-            font-weight: 600;
-            position: relative;
-            color: var(--ink);
-            background: linear-gradient(120deg, transparent 0%, var(--accent-soft) 0%);
-            background-repeat: no-repeat;
-            background-size: 0% 100%;
-            padding: 0 3px;
-            transition: background-size 1.2s var(--ease-out);
-        }
-        .career-body.in-view b { background-size: 100% 100%; }
-        @media (max-width: 900px) {
-            .career-layout { grid-template-columns: 1fr; gap: 40px; }
-        }
-        .career-body p { margin-bottom: 1.4em; }
-        .career-body p:first-child::first-letter {
-            font-family: var(--f-display);
-            font-size: 5rem;
-            font-weight: 400;
-            float: left;
-            line-height: 0.85;
-            margin: 8px 14px -4px 0;
-            color: var(--accent);
-            font-style: italic;
-        }
-        .career-body b {
-            font-weight: 600;
-            position: relative;
-            color: var(--ink);
-            background: linear-gradient(120deg, transparent 0%, var(--accent-soft) 0%);
-            background-repeat: no-repeat;
-            background-size: 0% 100%;
-            padding: 0 3px;
-            transition: background-size 1.2s var(--ease-out);
-        }
-        .career-body.in-view b { background-size: 100% 100%; }
-
-        /* Stats row */
-        .stats {
-            margin-top: 80px;
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 2px;
-            border-top: 1px solid var(--ink);
-            border-bottom: 1px solid var(--ink);
-            background: var(--ink);
-        }
-        .stat {
-            background: var(--paper);
-            padding: 32px 24px;
-            position: relative;
-        }
-        .stat .value {
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            line-height: 1;
-            letter-spacing: -0.03em;
-            color: var(--ink);
-            display: flex;
-            align-items: baseline;
-            gap: 4px;
-        }
-        .stat .value .sign {
-            font-size: 0.55em;
-            color: var(--accent);
-            font-style: italic;
-        }
-        .stat .label {
-            font-family: var(--f-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--muted);
-            margin-top: 16px;
-            line-height: 1.5;
-        }
-        @media (max-width: 900px) {
-            .stats { grid-template-columns: repeat(2, 1fr); }
-        }
-
-        /* --- Reveal utility --- */
-        .reveal {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
-        }
-        .reveal.in-view {
-            opacity: 1;
-            transform: translateY(0);
-        }
-        .reveal-delay-1 { transition-delay: 0.1s; }
-        .reveal-delay-2 { transition-delay: 0.2s; }
-        .reveal-delay-3 { transition-delay: 0.3s; }
-
-        /* --- LinkedIn CTA band --- */
-        .connect-band {
-            background: var(--accent);
-            color: var(--paper);
-            padding: clamp(60px, 10vh, 110px) clamp(20px, 4vw, 48px);
-            overflow: hidden;
-            position: relative;
-            border-top: 1px solid var(--ink);
-            border-bottom: 1px solid var(--ink);
-        }
-        .connect-band .inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 40px;
-        }
-        .connect-band h3 {
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-style: italic;
-            font-size: clamp(2.4rem, 7vw, 5.5rem);
-            line-height: 0.95;
-            letter-spacing: -0.03em;
-        }
-        .connect-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 16px;
-            padding: 22px 34px;
-            background: var(--ink);
-            color: var(--paper);
-            border-radius: 100px;
-            font-family: var(--f-mono);
-            font-size: 0.85rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            font-weight: 500;
-            transition: transform 0.4s var(--ease-out), background 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-        .connect-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: var(--paper);
-            transform: translateY(100%);
-            transition: transform 0.5s var(--ease-out);
-            z-index: 0;
-        }
-        .connect-btn:hover::before { transform: translateY(0); }
-        .connect-btn:hover { color: var(--ink); }
-        .connect-btn > * { position: relative; z-index: 1; }
-        .connect-btn:hover { transform: translate(-4px, -4px); box-shadow: 8px 8px 0 var(--ink); }
-        .connect-btn svg {
-            width: 22px; height: 22px;
-            fill: currentColor;
-        }
-
-        /* --- Skills scrolling (expertise) --- */
-        .expertise {
-            background: var(--paper-warm);
-            border-bottom: 1px solid var(--ink);
-        }
-        .skills-marquee-wrap { overflow: hidden; padding: 20px 0; }
-        .skills-track {
-            display: inline-flex;
-            gap: 24px;
-            animation: marquee 50s linear infinite;
-            white-space: nowrap;
-        }
-        .skills-track.reverse { animation-direction: reverse; animation-duration: 60s; }
-        .skills-track span {
-            display: inline-flex;
-            align-items: center;
-            gap: 24px;
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-size: clamp(2rem, 4.5vw, 4rem);
-            letter-spacing: -0.02em;
-            line-height: 1.1;
-        }
-        .skills-track .chip {
-            display: inline-flex;
-            align-items: center;
-            padding: 4px 20px;
-            border: 1px solid var(--ink);
-            border-radius: 100px;
-            font-style: italic;
-        }
-        .skills-track .chip-filled {
-            background: var(--ink);
-            color: var(--paper);
-            border-color: var(--ink);
-        }
-        .skills-track .chip-accent {
-            background: var(--accent);
-            color: var(--paper);
-            border-color: var(--accent);
-        }
-        .skills-track .divider {
-            display: inline-block;
-            width: 14px; height: 14px;
-            background: var(--accent);
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        /* --- Portfolio — dark editorial cards --- */
-        .portfolio-section {
-            background: var(--night);
-            color: var(--paper);
-            border-top: 1px solid var(--ink);
-        }
-        .portfolio-section .section-head .index { border-top-color: var(--paper); color: rgba(242, 236, 224, 0.6); }
-        .portfolio-section .section-head h2 { color: var(--paper); }
-
-        .project-grid {
-            display: flex;
-            flex-direction: column;
-            gap: clamp(60px, 10vh, 140px);
-            max-width: 1400px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            display: grid;
-            grid-template-columns: 1.1fr 1fr;
-            gap: clamp(30px, 5vw, 80px);
-            align-items: center;
-            text-decoration: none;
-            color: inherit;
-            position: relative;
-        }
-        .project-card.flip { grid-template-columns: 1fr 1.1fr; }
-        .project-card.flip .project-visual { order: 2; }
-        .project-card.flip .project-content { order: 1; }
-
-        .project-visual {
-            position: relative;
-            aspect-ratio: 16 / 10;
-            overflow: hidden;
-            border-radius: 6px;
-            background: var(--night-soft);
-            transition: transform 0.7s var(--ease-out);
-        }
-        .project-card:hover .project-visual {
-            transform: translateY(-8px);
-        }
-        .project-visual img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.9s var(--ease-out), filter 0.6s var(--ease-out);
-            filter: grayscale(40%) brightness(0.85) contrast(1.05);
-        }
-        .project-card:hover .project-visual img {
-            transform: scale(1.06);
-            filter: grayscale(0%) brightness(1) contrast(1);
-        }
-        /* Accent overlay sweep */
-        .project-visual::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, var(--accent) 0%, transparent 60%);
-            mix-blend-mode: multiply;
-            opacity: 0;
-            transition: opacity 0.5s var(--ease-out);
-            z-index: 2;
-            pointer-events: none;
-        }
-        .project-card:hover .project-visual::before { opacity: 0.85; }
-
-        /* Big number overlay on image */
-        .project-num-big {
-            position: absolute;
-            top: 20px; left: 24px;
-            font-family: var(--f-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--paper);
-            background: rgba(13, 13, 13, 0.65);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            padding: 8px 14px;
-            border-radius: 100px;
-            z-index: 3;
-            transition: background 0.3s, color 0.3s;
-        }
-        .project-card:hover .project-num-big {
-            background: var(--paper);
-            color: var(--night);
-        }
-
-        /* "View" indicator that appears on hover */
-        .project-view-hint {
-            position: absolute;
-            bottom: 24px; right: 24px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-family: var(--f-mono);
-            font-size: 0.75rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--paper);
-            background: var(--accent);
-            padding: 12px 18px;
-            border-radius: 100px;
-            z-index: 3;
-            opacity: 0;
-            transform: translateY(12px);
-            transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
-        }
-        .project-view-hint svg { width: 14px; height: 14px; }
-        .project-card:hover .project-view-hint {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .project-content { padding: 0; }
-        .project-content .project-tag {
-            font-family: var(--f-mono);
-            font-size: 0.75rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--accent);
-            margin-bottom: 18px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .project-content .project-tag::before {
-            content: '';
-            width: 24px; height: 1px;
-            background: var(--accent);
-        }
-        .project-content h3 {
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-size: clamp(2.2rem, 5vw, 4rem);
-            line-height: 1;
-            letter-spacing: -0.025em;
-            margin-bottom: 24px;
-            transition: color 0.3s;
-            padding-bottom: 0.1em;
-        }
-        .project-card:hover .project-content h3 em,
-        .project-content h3 em {
-            font-style: italic;
-            color: var(--accent);
-        }
-
-        .project-meta-block {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            margin-bottom: 30px;
-        }
-        .project-meta-block p {
-            font-size: 0.98rem;
-            line-height: 1.55;
-            color: rgba(242, 236, 224, 0.75);
-            margin: 0;
-        }
-        .project-meta-block strong {
-            font-family: var(--f-mono);
-            font-size: 0.7rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--accent);
-            display: block;
-            margin-bottom: 6px;
-            font-weight: 500;
-        }
-
-        .project-cta {
-            display: inline-flex;
-            align-items: center;
-            gap: 14px;
-            font-family: var(--f-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--paper);
-            padding-bottom: 6px;
-            border-bottom: 1px solid var(--paper);
-            transition: color 0.3s, border-color 0.3s, gap 0.3s var(--ease-out);
-        }
-        .project-card:hover .project-cta {
-            color: var(--accent);
-            border-color: var(--accent);
-            gap: 22px;
-        }
-        .project-cta svg { width: 16px; height: 16px; transition: transform 0.4s var(--ease-out); }
-        .project-card:hover .project-cta svg { transform: translate(4px, -4px); }
-
-        @media (max-width: 800px) {
-            .project-card,
-            .project-card.flip {
-                grid-template-columns: 1fr;
-                gap: 24px;
-            }
-            .project-card.flip .project-visual { order: 1; }
-            .project-card.flip .project-content { order: 2; }
-            .project-content h3 { font-size: clamp(1.8rem, 7vw, 2.8rem); }
-            .project-num-big { font-size: 0.7rem; padding: 6px 12px; }
-            .project-view-hint { font-size: 0.68rem; padding: 8px 14px; }
-        }
-
-        /* --- Outside / Interests section --- */
-        .interests-section {
-            padding: clamp(80px, 12vh, 140px) clamp(20px, 4vw, 48px);
-            background: var(--paper);
-        }
-        .interests-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            max-width: 1400px;
-            margin: 0 auto;
-            align-items: start;
-        }
-        .interests-title {
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-size: clamp(2.4rem, 6vw, 5rem);
-            line-height: 0.95;
-            letter-spacing: -0.03em;
-        }
-        .interests-title em { font-style: italic; color: var(--accent); }
-
-        .interests-body {
-            font-family: var(--f-body);
-            font-size: clamp(1.05rem, 1.3vw, 1.2rem);
-            line-height: 1.6;
-            color: var(--ink-soft);
-        }
-        .interests-body p { margin-bottom: 1em; }
-
-        .tag-row {
-            margin-top: 32px;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .tag-row .tag {
-            font-family: var(--f-mono);
-            font-size: 0.72rem;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            padding: 8px 14px;
-            border: 1px solid var(--ink);
-            border-radius: 100px;
-            color: var(--ink);
-            transition: background 0.3s, color 0.3s;
-        }
-        .tag-row .tag:hover { background: var(--ink); color: var(--paper); }
-        .tag-row .tag.lfc { background: var(--liverpool); color: white; border-color: var(--liverpool); }
-        .tag-row .tag.lfc:hover { background: transparent; color: var(--liverpool); }
-
-        @media (max-width: 800px) {
-            .interests-grid { grid-template-columns: 1fr; gap: 30px; }
-        }
-
-        /* --- Footer --- */
-        footer {
-            background: var(--night);
-            color: var(--paper);
-            padding: 80px clamp(20px, 4vw, 48px) 40px;
-            border-top: 1px solid var(--ink);
-            position: relative;
-            overflow: hidden;
-        }
-        .footer-huge {
-            font-family: var(--f-display);
-            font-weight: 400;
-            font-style: italic;
-            font-size: clamp(3rem, 15vw, 13rem);
-            line-height: 0.85;
-            letter-spacing: -0.04em;
-            margin-bottom: 60px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: clip;
-        }
-        .footer-huge a { display: inline-block; transition: color 0.3s; }
-        .footer-huge a:hover { color: var(--accent); }
-        .footer-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            flex-wrap: wrap;
-            gap: 20px;
-            padding-top: 30px;
-            border-top: 1px solid rgba(242, 236, 224, 0.2);
-            font-family: var(--f-mono);
-            font-size: 0.78rem;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: rgba(242, 236, 224, 0.5);
-        }
-
-        /* --- Animations --- */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes fadeInScale {
-            from { opacity: 0; transform: scale(0.92) rotate(2deg); }
-            to   { opacity: 1; transform: scale(1) rotate(2deg); }
-        }
-        @keyframes slideUp {
-            from { transform: translateY(110%); }
-            to   { transform: translateY(0); }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.001s !important;
-                transition-duration: 0.001s !important;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andy Mapley · Product Manager, acquisition &amp; retention growth</title>
+<meta name="description" content="Andy Mapley is a London product manager who finds where customers drop off and fixes it. Discovery, experimentation and growth work at TUI, Holland &amp; Barrett and M&amp;S.">
+<meta name="theme-color" content="#2335ff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Andy Mapley · Product Manager">
+<meta property="og:description" content="I find where customers drop off, and fix it. Play with the experiments behind the results.">
+<meta property="og:url" content="https://retmap.github.io/andymapley/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232335ff'/%3E%3Cpath d='M12 16h40L38 34v14l-12 6V34z' fill='%23ffd60a'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- TOP NAV -->
-<nav class="topbar">
-    <div><span class="dot"></span>Andy Mapley — Product</div>
-    <div class="topbar-right">
-        <a href="#career">Career</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#work">Work</a>
-        <a href="https://www.linkedin.com/in/andy-mapley/" class="nav-connect" target="_blank" rel="noopener noreferrer">Connect ↗</a>
+<a class="skip" href="#work">Skip to content</a>
+
+<header class="nav" id="nav">
+  <a class="nav__mark" href="#top" aria-label="Andy Mapley, back to top">Andy Mapley</a>
+  <nav class="nav__links" aria-label="Sections">
+    <a href="#work">Work</a>
+    <a href="#record">Record</a>
+    <a href="#about">About</a>
+    <a href="#shelf">Shelf</a>
+    <a href="#hello" class="nav__cta">Say hello</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" data-nav="blue" aria-labelledby="hero-title">
+  <div class="hero__copy">
+    <p class="status"><span class="status__dot" aria-hidden="true"></span>Open to my next role · London · hybrid or remote</p>
+    <h1 id="hero-title" class="hero__title">
+      <span>I find where</span>
+      <span>customers</span>
+      <span class="hl">drop off</span>
+      <span>and fix it.</span>
+    </h1>
+    <p class="hero__sub">I'm Andy Mapley, a product manager for acquisition and retention growth. Ten-plus years in digital, most recently at TUI, Holland &amp; Barrett and M&amp;S. Discovery to find the leak, experiments to prove the fix.</p>
+    <div class="hero__actions">
+      <a class="btn btn--yellow" href="#work">Play with the work</a>
+      <a class="btn btn--line" href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </div>
-</nav>
+  </div>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="hero-grid">
-        <div class="hero-eyebrow eyebrow">Portfolio / 2026 / North London</div>
-
-        <div class="name-block">
-            <div class="greeting"><span>Hi there —</span></div>
-            <h1 class="name">
-                <span class="line"><span>I'm Andy</span></span>
-                <span class="line"><span><em>Mapley.</em></span></span>
-            </h1>
-        </div>
-
-        <div class="portrait-wrap">
-            <img src="1755013995277.jpeg" alt="Portrait of Andy Mapley">
-        </div>
-
-        <div class="role-tag">Product Manager</div>
+  <div class="funnel" id="funnel">
+    <div class="funnel__head">
+      <span class="funnel__title">Fix the funnel</span>
+      <span class="funnel__hint" id="funnelHint">Tap a leak to plug it</span>
     </div>
-
-    <div class="hero-footer">
-        <div class="scroll-hint">
-            <div>Scroll</div>
-            <div class="arrow"></div>
-        </div>
-        <div>TUI · H&amp;B · M&amp;S</div>
+    <div class="funnel__stage">
+      <canvas id="funnelCanvas" aria-hidden="true"></canvas>
+      <div class="funnel__hotspots" id="hotspots" aria-hidden="true"></div>
     </div>
+    <ul class="funnel__list" id="leakList">
+      <li><button type="button" class="leak" data-gate="0" aria-pressed="false">
+        <span class="leak__n">01</span>
+        <span class="leak__body">
+          <span class="leak__problem">Pages overloaded, customers lost</span>
+          <span class="leak__fix">Reordered pages to put the right information first. <b>+12.3% to accommodation pages (UK)</b></span>
+        </span>
+        <span class="leak__state" aria-hidden="true"></span>
+      </button></li>
+      <li><button type="button" class="leak" data-gate="1" aria-pressed="false">
+        <span class="leak__n">02</span>
+        <span class="leak__body">
+          <span class="leak__problem">Search panel buries the holidays on mobile</span>
+          <span class="leak__fix">Collapsed it. <b>+6.3% going on to select a holiday</b></span>
+        </span>
+        <span class="leak__state" aria-hidden="true"></span>
+      </button></li>
+      <li><button type="button" class="leak" data-gate="2" aria-pressed="false">
+        <span class="leak__n">03</span>
+        <span class="leak__body">
+          <span class="leak__problem">Customers stall before the booking flow</span>
+          <span class="leak__fix">Migrated holiday type pages to a new platform. <b>+13.2% entering the booking flow</b></span>
+        </span>
+        <span class="leak__state" aria-hidden="true"></span>
+      </button></li>
+    </ul>
+    <div class="funnel__readout" aria-live="polite">
+      <div><span class="readout__num" id="rateNow">20%</span><span class="readout__lbl">of visitors reach the end</span></div>
+      <p class="readout__msg" id="rateMsg">Illustrative simulation. The three fixes are real; the traffic is not.</p>
+    </div>
+  </div>
 </section>
 
-<!-- MARQUEE DIVIDER -->
-<div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-        <span>0 → 1 Product <span class="dot-sep"></span> Discovery &amp; Research <span class="dot-sep"></span> AI &amp; Automation <span class="dot-sep"></span> Experimentation <span class="dot-sep"></span></span>
-        <span>0 → 1 Product <span class="dot-sep"></span> Discovery &amp; Research <span class="dot-sep"></span> AI &amp; Automation <span class="dot-sep"></span> Experimentation <span class="dot-sep"></span></span>
-        <span>0 → 1 Product <span class="dot-sep"></span> Discovery &amp; Research <span class="dot-sep"></span> AI &amp; Automation <span class="dot-sep"></span> Experimentation <span class="dot-sep"></span></span>
-    </div>
-</div>
-
-<!-- CAREER JOURNEY -->
-<section data-section id="career">
-    <div class="career-layout">
-        <div class="career-intro">
-            <div class="index reveal">01 — Career</div>
-            <h2 class="reveal reveal-delay-1">The story so <em>far.</em></h2>
-            <ul class="companies-list reveal reveal-delay-2">
-                <li class="current">
-                    <div class="co-meta">
-                        <span class="co">TUI</span>
-                        <span class="role">Product Manager · Traffic &amp; AEO</span>
-                    </div>
-                    <span class="yr">Now</span>
-                </li>
-                <li>
-                    <div class="co-meta">
-                        <span class="co">Holland &amp; Barrett</span>
-                        <span class="role">Product Manager · Account &amp; Loyalty</span>
-                    </div>
-                    <span class="yr">Previously</span>
-                </li>
-                <li>
-                    <div class="co-meta">
-                        <span class="co">Marks &amp; Spencer</span>
-                        <span class="role">Product Manager · Loyalty</span>
-                    </div>
-                    <span class="yr">Previously</span>
-                </li>
-                <li>
-                    <div class="co-meta">
-                        <span class="co">Interactive Schools</span>
-                        <span class="role">Lead Digital Storyteller · Content &amp; Web Production</span>
-                    </div>
-                    <span class="yr">Previously</span>
-                </li>
-            </ul>
-        </div>
-
-        <div class="career-body reveal reveal-delay-1" id="careerBody">
-            <p>
-                I've spent my career helping major brands like TUI, Holland &amp; Barrett, and M&amp;S build better digital experiences. Most recently at <b>TUI</b>, I've been leading squads to rethink holiday discovery — establishing the brand as a top authority in travel search by leaning into AI and automation, rebuilding our core page templates mobile-first, and shipping a new static template that drove +6.2% page conversion and +1 SEO ranking. Alongside this, I've led page-level optimisations that have added over £1m in annual margin.
-            </p>
-            <p>
-                Before that, I was at <b>Holland &amp; Barrett</b>, where I helped start discovery on their brand-new loyalty scheme and led the discovery for features that drove long-term retention and increased total annual customer value by £829k pa. I also spent time at <b>Marks &amp; Spencer</b>, where I focused on making the Sparks program more rewarding — from exploring new premium membership tiers to running experiments that successfully cut checkout bounce rates by 3%.
-            </p>
-            <p>
-                I actually started my product journey at <b>Interactive Schools</b>, as the Lead Digital Experience Manager, where I managed the launch of over 50 websites annually and built new testing processes that slashed bug reports by 50%. I'm at my best when I'm using data to solve real human problems or taking a product from 0 to 1.
-            </p>
-        </div>
+<!-- ============ WORK: EXPERIMENTS ============ -->
+<section class="work" id="work" data-nav="yellow" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Selected work</p>
+      <h2 id="work-title" class="display">Which one would you ship?</h2>
+      <p class="sec-head__p">Every result below came out of an A/B test at TUI, so here they are as tests. Pick the variant you think won, then see what actually happened. The wireframes are illustrative, not TUI's real designs.</p>
     </div>
 
-    <!-- Animated stats -->
-    <div class="stats reveal reveal-delay-2">
-        <div class="stat">
-            <div class="value"><span class="sign">+</span><span class="num" data-target="6.2" data-suffix="%" data-decimals="1">0</span></div>
-            <div class="label">Page Conversion<br>TUI Holiday Pages</div>
+    <div class="tests">
+
+      <!-- TEST 1 -->
+      <article class="test" data-winner="b" aria-labelledby="t1-title">
+        <header class="test__head">
+          <span class="test__id">Test 01 · UK holiday type pages · mobile</span>
+          <h3 id="t1-title">The search panel</h3>
+          <p>Customers land on a page that says "all inclusive holidays to Spain". Should the big search form sit open at the top, or get out of the way?</p>
+        </header>
+        <div class="test__phones">
+          <figure class="variant" data-v="a">
+            <div class="phone" aria-hidden="true">
+              <i class="w w--nav"></i><i class="w w--title"></i>
+              <div class="w w--panel"><i></i><i></i><i></i><b></b></div>
+              <div class="w w--card w--peek"><u></u><i></i><i></i></div>
+              <div class="w w--card w--peek"><u></u><i></i><i></i></div>
+            </div>
+            <figcaption><button type="button" class="pick" data-pick="a"><span>A</span> Search panel open</button></figcaption>
+          </figure>
+          <figure class="variant" data-v="b">
+            <div class="phone" aria-hidden="true">
+              <i class="w w--nav"></i><i class="w w--title"></i>
+              <div class="w w--pill"><i></i></div>
+              <div class="w w--card"><u></u><i></i><i></i></div>
+              <div class="w w--card"><u></u><i></i><i></i></div>
+              <div class="w w--card"><u></u><i></i><i></i></div>
+            </div>
+            <figcaption><button type="button" class="pick" data-pick="b"><span>B</span> Search panel collapsed</button></figcaption>
+          </figure>
         </div>
-        <div class="stat">
-            <div class="value"><span class="sign">£</span><span class="num" data-target="829" data-suffix="k">0</span></div>
-            <div class="label">Annual Customer Value<br>H&amp;B Retention</div>
+        <div class="reveal" hidden>
+          <p class="reveal__verdict"></p>
+          <p class="reveal__num"><span>+6.3%</span> more customers going on to select a holiday</p>
+          <p class="reveal__why">The finding behind it: pages were overloaded, and most of what customers did was look for holidays and deals. So the search panel stepped aside.</p>
+          <button type="button" class="reset">Try again</button>
         </div>
-        <div class="stat">
-            <div class="value"><span class="sign">£</span><span class="num" data-target="1" data-suffix="m+" data-decimals="1">0</span></div>
-            <div class="label">Annual Margin<br>TUI Page Optimisations</div>
+      </article>
+
+      <!-- TEST 2 -->
+      <article class="test" data-winner="b" aria-labelledby="t2-title">
+        <header class="test__head">
+          <span class="test__id">Test 02 · Destination pages · mobile</span>
+          <h3 id="t2-title">Where the hotels live</h3>
+          <p>A destination page tells you about a place, then sells you somewhere to stay. Does the order matter?</p>
+        </header>
+        <div class="test__phones">
+          <figure class="variant" data-v="a">
+            <div class="phone" aria-hidden="true">
+              <i class="w w--nav"></i><i class="w w--title"></i>
+              <div class="w w--text"><i></i><i></i><i></i><i></i></div>
+              <div class="w w--tiles"><u></u><u></u><u></u></div>
+              <div class="w w--text"><i></i><i></i><i></i></div>
+              <div class="w w--card w--peek"><u></u><i></i></div>
+            </div>
+            <figcaption><button type="button" class="pick" data-pick="a"><span>A</span> Guide first, hotels later</button></figcaption>
+          </figure>
+          <figure class="variant" data-v="b">
+            <div class="phone" aria-hidden="true">
+              <i class="w w--nav"></i><i class="w w--title"></i>
+              <div class="w w--text w--short"><i></i><i></i></div>
+              <div class="w w--card"><u></u><i></i><i></i></div>
+              <div class="w w--card"><u></u><i></i><i></i></div>
+              <div class="w w--tiles"><u></u><u></u><u></u></div>
+            </div>
+            <figcaption><button type="button" class="pick" data-pick="b"><span>B</span> Hotels pulled up</button></figcaption>
+          </figure>
         </div>
-        <div class="stat">
-            <div class="value"><span class="sign">−</span><span class="num" data-target="3" data-suffix="%">0</span></div>
-            <div class="label">Checkout Bounce<br>M&amp;S Sparks</div>
+        <div class="reveal" hidden>
+          <p class="reveal__verdict"></p>
+          <p class="reveal__num"><span>+12.3%</span> more customers going from the destination page to a hotel page in the UK, and +6.0% in the Nordics</p>
+          <p class="reveal__why">Same discovery, same idea: get customers to the right information at the right time.</p>
+          <button type="button" class="reset">Try again</button>
         </div>
+      </article>
     </div>
+
+    <p class="tests__score" id="testsScore" hidden></p>
+  </div>
 </section>
 
-<!-- LINKEDIN BAND -->
-<section class="connect-band">
-    <div class="inner">
-        <h3>Let's talk shop.</h3>
-        <a href="https://www.linkedin.com/in/andy-mapley/" class="connect-btn" target="_blank" rel="noopener noreferrer">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-            <span>Connect on LinkedIn</span>
-        </a>
+<!-- ============ RECORD: TIMELINE + LEDGER ============ -->
+<section class="record" id="record" data-nav="light" aria-labelledby="record-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">The record</p>
+      <h2 id="record-title" class="display">Four jobs, one habit.</h2>
+      <p class="sec-head__p">Find where customers drop off, decide what to fix first, prove it with data. Pick a job to filter the results.</p>
     </div>
+
+    <div class="timeline" role="tablist" aria-label="Filter results by employer" id="timeline">
+      <button type="button" role="tab" class="tl tl--all" data-co="all" aria-selected="true">
+        <span class="tl__name">Everything</span>
+        <span class="tl__dates">2017 → now</span>
+      </button>
+      <button type="button" role="tab" class="tl tl--is" data-co="is" aria-selected="false" style="--w:48">
+        <span class="tl__name">Interactive Schools</span>
+        <span class="tl__dates">2017 – 2020</span>
+      </button>
+      <button type="button" role="tab" class="tl tl--ms" data-co="ms" aria-selected="false" style="--w:20">
+        <span class="tl__name">M&amp;S</span>
+        <span class="tl__dates">2020 – 2022</span>
+      </button>
+      <button type="button" role="tab" class="tl tl--hb" data-co="hb" aria-selected="false" style="--w:18">
+        <span class="tl__name">Holland &amp; Barrett</span>
+        <span class="tl__dates">2022 – 2024</span>
+      </button>
+      <button type="button" role="tab" class="tl tl--tui" data-co="tui" aria-selected="false" style="--w:33">
+        <span class="tl__name">TUI</span>
+        <span class="tl__dates">2024 – now</span>
+      </button>
+    </div>
+
+    <div class="role" id="rolePanel" aria-live="polite">
+      <p class="role__title" id="roleTitle">Product management, from web delivery to growth</p>
+      <p class="role__text" id="roleText">Eighteen results across four employers. Estimated figures are marked as estimates; test results are measured lifts from A/B tests.</p>
+    </div>
+
+    <ol class="ledger" id="ledger">
+      <li class="row" data-co="tui">
+        <span class="row__fig">€6m+</span>
+        <div class="row__body"><h3>Estimated margin benefit across 24 initiatives</h3><p>A roadmap of page migrations, A/B tests and answer engine optimisation on the destination and holiday pages millions of customers land on. Estimated, not booked.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+13.2%</span>
+        <div class="row__body"><h3>Customers entering the booking flow</h3><p>From migrating UK holiday type pages (say, all inclusive holidays to Spain) onto TUI's new web platform. The biggest single contributor to the roadmap's estimated margin.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+14.7%</span>
+        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>The same migration work, on river cruise pages.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+12.3%</span>
+        <div class="row__body"><h3>Destination page to hotel page, UK mobile</h3><p>Moving accommodation cards higher up the page. +6.0% in the Nordics.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+6.3%</span>
+        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>A collapsed search panel on mobile. Found through continuous discovery: customer research, analytics, behaviour data and old test results.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+6.2%</span>
+        <div class="row__body"><h3>More customers progressing to a holiday page</h3><p>From a new static page template launched across regions. SEO ranking improved by 0.7.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">+8.7pts</span>
+        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>Working with the AI team to use LLMs for answer engine optimisation, so TUI shows up in AI-generated answers as well as search. UK All Inclusive visibility rose 5 points.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">€247k</span>
+        <div class="row__body"><h3>Estimated saving in paid map lookups</h3><p>Replaced live maps with a static image on UK and Nordic pages. Small trade-off, clear return.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+      <li class="row" data-co="tui">
+        <span class="row__fig">0 → 1</span>
+        <div class="row__body"><h3>Page-level A/B testing, built from scratch</h3><p>So a major redesign could be tested against the legacy page before anything rolled out.</p></div>
+        <span class="row__co">TUI</span>
+      </li>
+
+      <li class="row" data-co="hb">
+        <span class="row__fig">£829k</span>
+        <div class="row__body"><h3>Annual customer value</h3><p>From unifying customer identity and loyalty accounts at sign-up: one membership journey, online and in store.</p></div>
+        <span class="row__co">H&amp;B</span>
+      </li>
+      <li class="row" data-co="hb">
+        <span class="row__fig">£50k</span>
+        <div class="row__body"><h3>A year saved in customer service costs</h3><p>An account chat widget that automated the common queries.</p></div>
+        <span class="row__co">H&amp;B</span>
+      </li>
+      <li class="row" data-co="hb">
+        <span class="row__fig">−10%</span>
+        <div class="row__body"><h3>Monthly customer service contacts</h3><p>Worked with customer service to find and remove pain points in the online account journey.</p></div>
+        <span class="row__co">H&amp;B</span>
+      </li>
+      <li class="row" data-co="hb">
+        <span class="row__fig">WEB → APP</span>
+        <div class="row__body"><h3>Partner offers feed in loyalty</h3><p>Led development and testing of a new offers feed, on the website first and then the app, built with loyalty marketing and product and technology. I also contributed to discovery for the new loyalty scheme.</p></div>
+        <span class="row__co">H&amp;B</span>
+      </li>
+
+      <li class="row" data-co="ms">
+        <span class="row__fig">SHELVED</span>
+        <div class="row__body"><h3>Sparks Plus, a paid membership tier</h3><p>Led the external research, built a proof of concept and tested it in market. When it missed the financial targets, I made the data-backed call to stop. The result I'm proudest of is the one that isn't on the shelf.</p></div>
+        <span class="row__co">M&amp;S</span>
+      </li>
+      <li class="row" data-co="ms">
+        <span class="row__fig">+5%</span>
+        <div class="row__body"><h3>Customer identity data captured in Sparks</h3><p>From a new profile builder and preference centre.</p></div>
+        <span class="row__co">M&amp;S</span>
+      </li>
+      <li class="row" data-co="ms">
+        <span class="row__fig">−3%</span>
+        <div class="row__body"><h3>Checkout bounce rate</h3><p>A/B testing on the critical payment flows.</p></div>
+        <span class="row__co">M&amp;S</span>
+      </li>
+
+      <li class="row" data-co="is">
+        <span class="row__fig">50+</span>
+        <div class="row__body"><h3>Websites launched a year</h3><p>Leading the team that designed, built and launched ecommerce and content sites for schools, in a £2m revenue business.</p></div>
+        <span class="row__co">Interactive Schools</span>
+      </li>
+      <li class="row" data-co="is">
+        <span class="row__fig">−50%</span>
+        <div class="row__body"><h3>Bugs</h3><p>New testing scripts and process changes, which let the company scale. Also introduced SEO standards and client reporting.</p></div>
+        <span class="row__co">Interactive Schools</span>
+      </li>
+    </ol>
+    <button type="button" class="more" id="ledgerMore" hidden>Show all results</button>
+  </div>
 </section>
 
-<!-- EXPERTISE SCROLLING MARQUEE -->
-<section class="expertise" id="expertise" data-section>
-    <div class="section-head reveal" style="margin-bottom: 40px;">
-        <div class="index">02 — Expertise</div>
-        <h2>Things I'm <em>fluent in.</em></h2>
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about" data-nav="light" aria-labelledby="about-title">
+  <div class="wrap about__grid">
+    <div class="about__photo">
+      <img src="img/andy.jpg" width="400" height="400" alt="Portrait of Andy Mapley" loading="lazy">
     </div>
-
-    <div class="skills-marquee-wrap" aria-hidden="false">
-        <div class="skills-track">
-            <span>
-                <span class="chip">Product Strategy</span>
-                <span class="divider"></span>
-                <span class="chip chip-filled">0-to-1 Product Development</span>
-                <span class="divider"></span>
-                <span class="chip">KPI Ownership</span>
-                <span class="divider"></span>
-                <span class="chip chip-accent">User Discovery &amp; Research</span>
-                <span class="divider"></span>
-            </span>
-            <span>
-                <span class="chip">Product Strategy</span>
-                <span class="divider"></span>
-                <span class="chip chip-filled">0-to-1 Product Development</span>
-                <span class="divider"></span>
-                <span class="chip">KPI Ownership</span>
-                <span class="divider"></span>
-                <span class="chip chip-accent">User Discovery &amp; Research</span>
-                <span class="divider"></span>
-            </span>
-        </div>
+    <div class="about__text">
+      <p class="kicker">About</p>
+      <h2 id="about-title" class="display">Analyst by habit. Art by background.</h2>
+      <p>I work on how customers find a brand, sign up and come back. I run discovery to find where a journey breaks, then test and ship the fix, and I'm happiest when the answer comes from customers and data rather than opinion.</p>
+      <p>Before product management I worked in ecommerce and web delivery, on the agency and the client side: product information, checkout management, launching sites. So I know how digital products are really built, run and sold, and the discovery work I do is grounded in how things actually ship.</p>
+      <p>I come from an art background, which is why I care how things look and feel, and why this site isn't a template.</p>
+      <div class="looking">
+        <p class="looking__t">What I'm looking for</p>
+        <p>A smaller, faster-moving business where I can own acquisition or retention end to end, and keep learning. Product Manager or Senior Product Manager. Based in London.</p>
+      </div>
+      <ul class="chips" aria-label="Strengths">
+        <li>Discovery &amp; research</li><li>Experimentation</li><li>Acquisition</li><li>Retention &amp; loyalty</li><li>Answer engine optimisation</li><li>0 → 1 products</li>
+      </ul>
     </div>
-
-    <div class="skills-marquee-wrap">
-        <div class="skills-track reverse">
-            <span>
-                <span class="chip chip-accent">Stakeholder Management</span>
-                <span class="divider"></span>
-                <span class="chip">Backend Systems &amp; Technical Workflows</span>
-                <span class="divider"></span>
-                <span class="chip chip-filled">AI &amp; Automation</span>
-                <span class="divider"></span>
-            </span>
-            <span>
-                <span class="chip chip-accent">Stakeholder Management</span>
-                <span class="divider"></span>
-                <span class="chip">Backend Systems &amp; Technical Workflows</span>
-                <span class="divider"></span>
-                <span class="chip chip-filled">AI &amp; Automation</span>
-                <span class="divider"></span>
-            </span>
-        </div>
-    </div>
-
-    <div class="skills-marquee-wrap">
-        <div class="skills-track">
-            <span>
-                <span class="chip">Agile Methodologies</span>
-                <span class="divider"></span>
-                <span class="chip chip-accent">AB Testing</span>
-                <span class="divider"></span>
-                <span class="chip chip-filled">Product Strategy</span>
-                <span class="divider"></span>
-            </span>
-            <span>
-                <span class="chip">Agile Methodologies</span>
-                <span class="divider"></span>
-                <span class="chip chip-accent">AB Testing</span>
-                <span class="divider"></span>
-                <span class="chip chip-filled">Product Strategy</span>
-                <span class="divider"></span>
-            </span>
-        </div>
-    </div>
+  </div>
 </section>
 
-<!-- PORTFOLIO / DARK -->
-<section class="portfolio-section" id="work" data-section>
-    <div class="section-head reveal">
-        <div class="index">03 — Personal Projects</div>
-        <h2>Built on <em>weekends.</em></h2>
+<!-- ============ SHELF: SIDE PROJECTS ============ -->
+<section class="shelf" id="shelf" data-nav="ink" aria-labelledby="shelf-title">
+  <div class="wrap">
+    <div class="sec-head sec-head--dark">
+      <p class="kicker">Built on weekends</p>
+      <h2 id="shelf-title" class="display">The shelf.</h2>
+      <p class="sec-head__p">Small things I built to scratch an itch and learn how they work. All playable.</p>
     </div>
 
-    <div class="project-grid">
-        <a class="project-card reveal" href="https://retmap.github.io/hows-my-air/" target="_blank" rel="noopener noreferrer">
-            <div class="project-visual">
-                <div class="project-num-big">Project / 01</div>
-                <img src="hows-my-air.jpg" alt="How's My Air">
-                <div class="project-view-hint">
-                    Visit Live
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
-                </div>
-            </div>
-            <div class="project-content">
-                <div class="project-tag">Web App / Open API</div>
-                <h3>How's My <em>Air</em></h3>
-                <div class="project-meta-block">
-                    <p><strong>Challenge</strong>Localized air quality data is often buried in complex reports or requires manual entry, making quick health checks difficult.</p>
-                    <p><strong>Solution</strong>Built a responsive web app using an open-source API and location tracking to deliver instant, hyper-local insights.</p>
-                </div>
-                <div class="project-cta">
-                    View Project
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
-                </div>
-            </div>
-        </a>
-
-        <a class="project-card flip reveal" href="https://retmap.github.io/Pachinko/" target="_blank" rel="noopener noreferrer">
-            <div class="project-visual">
-                <div class="project-num-big">Project / 02</div>
-                <img src="pachinko.jpg" alt="Pachinko Game">
-                <div class="project-view-hint">
-                    Play Now
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
-                </div>
-            </div>
-            <div class="project-content">
-                <div class="project-tag">Browser Game / Casual</div>
-                <h3>Pachinko <em>Game</em></h3>
-                <div class="project-meta-block">
-                    <p><strong>Challenge</strong>Existing free-to-play Pachinko options are often cluttered with ads or feature outdated interfaces.</p>
-                    <p><strong>Solution</strong>Developed a minimalist, browser-native version of the game to provide a clean and accessible player experience.</p>
-                </div>
-                <div class="project-cta">
-                    View Project
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
-                </div>
-            </div>
-        </a>
-
-        <a class="project-card reveal" href="https://retmap.github.io/pixel-art-studio/" target="_blank" rel="noopener noreferrer">
-            <div class="project-visual">
-                <div class="project-num-big">Project / 03</div>
-                <img src="pixel-art-studio.jpg" alt="Pixel Art Studio">
-                <div class="project-view-hint">
-                    Try Editor
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
-                </div>
-            </div>
-            <div class="project-content">
-                <div class="project-tag">Creative Tool / PNG Export</div>
-                <h3>Pixel Art <em>Studio</em></h3>
-                <div class="project-meta-block">
-                    <p><strong>Challenge</strong>Standard digital art software can be over-complicated for users needing to create simple retro-style assets.</p>
-                    <p><strong>Solution</strong>Engineered an intuitive, browser-based editor with essential tools and PNG export for a streamlined workflow.</p>
-                </div>
-                <div class="project-cta">
-                    View Project
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H9M17 7V15"/></svg>
-                </div>
-            </div>
-        </a>
+    <div class="shelf__grid">
+      <a class="proj" href="https://retmap.github.io/hows-my-air/" target="_blank" rel="noopener noreferrer">
+        <span class="proj__img"><img src="img/hows-my-air.jpg" alt="How's My Air, a global air quality tracker" width="1014" height="679" loading="lazy"></span>
+        <span class="proj__body">
+          <span class="proj__type">Web app · open data</span>
+          <span class="proj__name">How's My Air</span>
+          <span class="proj__text">Air quality data is buried in reports or needs manual entry. This gives an instant, hyper-local reading from an open API and your location.</span>
+          <span class="proj__go">Open it ↗</span>
+        </span>
+      </a>
+      <a class="proj" href="https://retmap.github.io/Pachinko/" target="_blank" rel="noopener noreferrer">
+        <span class="proj__img"><img src="img/pachinko.jpg" alt="Neon Pachinko game start screen" width="942" height="757" loading="lazy"></span>
+        <span class="proj__body">
+          <span class="proj__type">Browser game</span>
+          <span class="proj__name">Pachinko</span>
+          <span class="proj__text">Free pachinko games are cluttered with ads and dated interfaces. This is a clean, browser-native one with a leaderboard and achievements.</span>
+          <span class="proj__go">Play it ↗</span>
+        </span>
+      </a>
+      <a class="proj" href="https://retmap.github.io/pixel-art-studio/" target="_blank" rel="noopener noreferrer">
+        <span class="proj__img"><img src="img/pixel-art-studio.jpg" alt="Pixel Art Studio editor with a smiley face on the canvas" width="1433" height="813" loading="lazy"></span>
+        <span class="proj__body">
+          <span class="proj__type">Creative tool</span>
+          <span class="proj__name">Pixel Art Studio</span>
+          <span class="proj__text">Proper art software is overkill for a simple retro sprite. A fast in-browser editor with the essentials and PNG export.</span>
+          <span class="proj__go">Draw ↗</span>
+        </span>
+      </a>
     </div>
+
+    <div class="more-repos">
+      <p>Also on GitHub</p>
+      <ul>
+        <li><a href="https://github.com/RetMap/no-mans-idle" target="_blank" rel="noopener noreferrer">no-mans-idle</a></li>
+        <li><a href="https://github.com/RetMap/schengen-stay-tracker" target="_blank" rel="noopener noreferrer">schengen-stay-tracker</a></li>
+        <li><a href="https://github.com/RetMap/the-cinema-archive" target="_blank" rel="noopener noreferrer">the-cinema-archive</a></li>
+        <li><a href="https://github.com/RetMap/chronically-doomscrolling" target="_blank" rel="noopener noreferrer">chronically-doomscrolling</a></li>
+        <li><a href="https://github.com/RetMap/impossible-game" target="_blank" rel="noopener noreferrer">impossible-game</a></li>
+        <li><a href="https://github.com/RetMap/holiday-wordcloud" target="_blank" rel="noopener noreferrer">holiday-wordcloud</a></li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<!-- INTERESTS / OUTSIDE OF WORK -->
-<section class="interests-section" data-section>
-    <div class="interests-grid">
-        <div class="reveal">
-            <div class="eyebrow" style="margin-bottom: 24px;">04 — Offline</div>
-            <h2 class="interests-title">Outside of <em>work.</em></h2>
+<!-- ============ HELLO ============ -->
+<section class="hello" id="hello" data-nav="blue" aria-labelledby="hello-title">
+  <div class="wrap">
+    <h2 id="hello-title" class="hello__title">
+      <a href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">Say hello<span aria-hidden="true"> ↗</span></a>
+    </h2>
+    <p class="hello__p">Hiring for acquisition, growth or retention? I'd like to hear about it. LinkedIn is the best way to reach me.</p>
+
+    <div class="pixels">
+      <div class="pixels__bar">
+        <span>Leave your mark</span>
+        <div class="pixels__tools" role="group" aria-label="Pixel colours">
+          <button type="button" class="sw" data-c="#ffd60a" style="--c:#ffd60a" aria-label="Yellow" aria-pressed="true"></button>
+          <button type="button" class="sw" data-c="#ffffff" style="--c:#ffffff" aria-label="White" aria-pressed="false"></button>
+          <button type="button" class="sw" data-c="#ff4b3e" style="--c:#ff4b3e" aria-label="Red" aria-pressed="false"></button>
+          <button type="button" class="sw" data-c="#0b0b14" style="--c:#0b0b14" aria-label="Black" aria-pressed="false"></button>
+          <button type="button" class="sw sw--erase" data-c="" aria-label="Eraser" aria-pressed="false">✕</button>
+          <button type="button" class="pixels__clear" id="pixClear">Clear</button>
         </div>
-        <div class="interests-body reveal reveal-delay-1">
-            <p>Beyond product management, I'm based in North London where I blend my art background with a passion for gaming and photography. I am currently focused on finding meaningful ways to integrate AI into my daily life and creative projects. When I'm not exploring new tech or behind a lens, you'll likely find me keeping up with Liverpool FC.</p>
-            <div class="tag-row">
-                <span class="tag">Art Background</span>
-                <span class="tag">Gaming</span>
-                <span class="tag">Photography</span>
-                <span class="tag">AI Tinkering</span>
-                <span class="tag lfc">Liverpool FC</span>
-            </div>
-        </div>
+      </div>
+      <canvas id="pixCanvas" aria-label="A small pixel canvas you can draw on. Drawings are not saved."></canvas>
     </div>
+  </div>
+  <footer class="foot">
+    <span>© 2026 Andy Mapley · London</span>
+    <span class="foot__links">
+      <a href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/RetMap" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </span>
+  </footer>
 </section>
 
-<!-- FOOTER -->
-<footer>
-    <div class="footer-huge">
-        <a href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer">Let's build → </a>
-    </div>
-    <div class="footer-meta">
-        <div>© 2026 Andy Mapley</div>
-        <div>North London / Product</div>
-        <div>
-            <a href="https://www.linkedin.com/in/andy-mapley/" target="_blank" rel="noopener noreferrer" style="border-bottom: 1px solid currentColor;">LinkedIn ↗</a>
-        </div>
-    </div>
-</footer>
+</main>
 
-<script>
-    // --- Scroll reveal observer ---
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('in-view');
-                // If it's the stats or career body, start counters
-                if (entry.target.classList.contains('stats')) {
-                    entry.target.querySelectorAll('.num').forEach(startCounter);
-                }
-                observer.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
-
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-    // Observe career body separately for the highlight effect
-    const careerBody = document.getElementById('careerBody');
-    if (careerBody) {
-        const careerObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('in-view');
-                    careerObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.25 });
-        careerObserver.observe(careerBody);
-    }
-
-    // --- Number counters ---
-    function startCounter(el) {
-        const target = parseFloat(el.dataset.target);
-        const suffix = el.dataset.suffix || '';
-        const decimals = parseInt(el.dataset.decimals || '0', 10);
-        const duration = 1800;
-        const start = performance.now();
-
-        function tick(now) {
-            const elapsed = now - start;
-            const progress = Math.min(elapsed / duration, 1);
-            // easeOutExpo
-            const eased = progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress);
-            const current = target * eased;
-            el.textContent = current.toFixed(decimals) + suffix;
-            if (progress < 1) requestAnimationFrame(tick);
-            else el.textContent = target.toFixed(decimals) + suffix;
-        }
-        requestAnimationFrame(tick);
-    }
-
-    // --- Subtle parallax on portrait ---
-    const portrait = document.querySelector('.portrait-wrap img');
-    if (portrait && window.matchMedia('(pointer: fine)').matches) {
-        document.querySelector('.hero').addEventListener('mousemove', (e) => {
-            const { innerWidth, innerHeight } = window;
-            const x = (e.clientX / innerWidth - 0.5) * 14;
-            const y = (e.clientY / innerHeight - 0.5) * 14;
-            portrait.style.transform = `rotate(2deg) translate(${x}px, ${y}px)`;
-        });
-        document.querySelector('.hero').addEventListener('mouseleave', () => {
-            portrait.style.transform = 'rotate(2deg)';
-        });
-    }
-</script>
-
+<script src="js/funnel.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>

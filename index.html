@@ -138,7 +138,7 @@
     <div class="sec-head">
       <p class="kicker">Product experience</p>
       <h2 id="record-title" class="display">Three product roles, one habit.</h2>
-      <p class="sec-head__p">Find where customers drop off, decide what to fix first, prove it with data. Pick a role to filter the results.</p>
+      <p class="sec-head__p">Find where customers drop off, decide what to fix first, prove it with data. Filter the results by role, by skill, or both.</p>
     </div>
 
     <div class="timeline" role="tablist" aria-label="Filter results by product role" id="timeline">
@@ -160,6 +160,20 @@
       </button>
     </div>
 
+    <div class="skills" id="skills" role="group" aria-labelledby="skillsLabel" hidden>
+      <p class="skills__label" id="skillsLabel">Filter by skill</p>
+      <div class="skills__list">
+        <button type="button" class="sk" data-skill="all" aria-pressed="true">All skills</button>
+        <button type="button" class="sk" data-skill="discovery" aria-pressed="false">Discovery <span class="sk__n"></span></button>
+        <button type="button" class="sk" data-skill="zero" aria-pressed="false">0 to 1 <span class="sk__n"></span></button>
+        <button type="button" class="sk" data-skill="platform" aria-pressed="false">Platform &amp; migration <span class="sk__n"></span></button>
+        <button type="button" class="sk" data-skill="roadmap" aria-pressed="false">Roadmap &amp; trade-offs <span class="sk__n"></span></button>
+        <button type="button" class="sk" data-skill="loyalty" aria-pressed="false">Loyalty <span class="sk__n"></span></button>
+        <button type="button" class="sk" data-skill="growth" aria-pressed="false">Growth &amp; testing <span class="sk__n"></span></button>
+        <button type="button" class="sk" data-skill="efficiency" aria-pressed="false">Efficiency <span class="sk__n"></span></button>
+      </div>
+    </div>
+
     <div class="role" id="rolePanel" aria-live="polite">
       <p class="role__title" id="roleTitle">Product management, from web delivery to growth</p>
       <p class="role__text" id="roleText">Sixteen results across three product roles. Estimated figures are marked as estimates; test results are measured lifts from A/B tests.</p>
@@ -168,84 +182,84 @@
     <ol class="ledger" id="ledger">
       <li class="row" data-lead data-co="tui">
         <span class="row__fig">€6m+</span>
-        <div class="row__body"><h3>Estimated margin benefit across 24 initiatives</h3><p>A roadmap of page migrations, A/B tests and answer engine optimisation on the destination and holiday pages millions of customers land on. Estimated, not booked.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="roadmap">Roadmap &amp; trade-offs</li></ul><h3>Estimated margin benefit across 24 initiatives</h3><p>A roadmap of page migrations, A/B tests and answer engine optimisation on the destination and holiday pages millions of customers land on. Estimated, not booked.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-lead data-co="tui">
         <span class="row__fig">+13.2%</span>
-        <div class="row__body"><h3>Customers entering the booking flow</h3><p>From migrating UK holiday type pages (say, all inclusive holidays to Spain) onto TUI's new web platform. The biggest single contributor to the roadmap's estimated margin.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="platform">Platform &amp; migration</li></ul><h3>Moved UK holiday pages to a new platform</h3><p>13.2% more customers entered the booking flow on holiday type pages (say, all inclusive holidays to Spain). The biggest single contributor to the roadmap's estimated margin.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-lead data-co="tui">
         <span class="row__fig">+8.7pts</span>
-        <div class="row__body"><h3>Answer engine optimisation: more customers going on to select a holiday</h3><p>Working with the AI team to use LLMs for answer engine optimisation, so TUI shows up in AI-generated answers as well as search. UK All Inclusive visibility rose 5 points.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="growth">Growth &amp; testing</li></ul><h3>Answer engine optimisation: more customers going on to select a holiday</h3><p>Working with the AI team to use LLMs for answer engine optimisation, so TUI shows up in AI-generated answers as well as search. UK All Inclusive visibility rose 5 points.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
         <span class="row__fig">+14.7%</span>
-        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>The same migration work, on river cruise pages.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="platform">Platform &amp; migration</li></ul><h3>Moved river cruise pages to the same platform</h3><p>14.7% more customers went on to select a holiday.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
         <span class="row__fig">+12.3%</span>
-        <div class="row__body"><h3>Destination page to hotel page, UK mobile</h3><p>Moving accommodation cards higher up the page. +6.0% in the Nordics.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="discovery">Discovery</li><li data-skill="growth">Growth &amp; testing</li></ul><h3>Moved hotels up the page after research showed what customers came for</h3><p>They mostly wanted to find holidays and deals. 12.3% more went from a destination page to a hotel page on UK mobile, and 6.0% more in the Nordics.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
         <span class="row__fig">+6.3%</span>
-        <div class="row__body"><h3>Customers going on to select a holiday</h3><p>A collapsed search panel on mobile. Found through continuous discovery: customer research, analytics, behaviour data and old test results.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="discovery">Discovery</li><li data-skill="growth">Growth &amp; testing</li></ul><h3>Found that pages were overloaded, then simplified search on mobile</h3><p>Customer research, analytics, behaviour data and old test results all fed in. With a collapsed search panel, 6.3% more customers went on to select a holiday.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
         <span class="row__fig">+6.2%</span>
-        <div class="row__body"><h3>More customers progressing to a holiday page</h3><p>From a new static page template launched across regions. SEO ranking improved by 0.7.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="platform">Platform &amp; migration</li></ul><h3>Launched a new page template across regions</h3><p>6.2% more customers went on to a holiday page. SEO ranking improved by 0.7.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
         <span class="row__fig">€247k</span>
-        <div class="row__body"><h3>Estimated saving in paid map lookups</h3><p>Replaced live maps with a static image on UK and Nordic pages. Small trade-off, clear return.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="roadmap">Roadmap &amp; trade-offs</li><li data-skill="efficiency">Efficiency</li></ul><h3>Estimated saving in paid map lookups</h3><p>Replaced live maps with a static image on UK and Nordic pages. Small trade-off, clear return.</p></div>
         <span class="row__co">TUI</span>
       </li>
       <li class="row" data-co="tui">
         <span class="row__fig">0 → 1</span>
-        <div class="row__body"><h3>Built page-level A/B testing from scratch</h3><p>It meant a major redesign could be tested against the legacy page before anything rolled out.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="zero">0 to 1</li></ul><h3>Built page-level A/B testing from scratch</h3><p>It meant a major redesign could be tested against the legacy page before anything rolled out.</p></div>
         <span class="row__co">TUI</span>
       </li>
 
       <li class="row" data-lead data-co="hb">
         <span class="row__fig">£829k</span>
-        <div class="row__body"><h3>Annual customer value</h3><p>From unifying customer identity and loyalty accounts at sign-up: one membership journey, online and in store.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="platform">Platform &amp; migration</li><li data-skill="loyalty">Loyalty</li></ul><h3>Joined up customer identity and loyalty accounts</h3><p>£829k in annual customer value from unifying accounts at sign-up: one membership journey, online and in store.</p></div>
         <span class="row__co">H&amp;B</span>
       </li>
       <li class="row" data-lead data-co="hb">
         <span class="row__fig">£50k</span>
-        <div class="row__body"><h3>A year saved in customer service costs</h3><p>An account chat widget that automated the common queries.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="efficiency">Efficiency</li></ul><h3>Automated common customer queries</h3><p>An account chat widget that saved £50k a year in customer service costs.</p></div>
         <span class="row__co">H&amp;B</span>
       </li>
       <li class="row" data-co="hb">
         <span class="row__fig">−10%</span>
-        <div class="row__body"><h3>Monthly customer service contacts</h3><p>Worked with customer service to find and remove pain points in the online account journey.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="efficiency">Efficiency</li></ul><h3>Found and removed pain points in the online account journey</h3><p>Worked with customer service to cut monthly contacts by about 10%.</p></div>
         <span class="row__co">H&amp;B</span>
       </li>
       <li class="row" data-co="hb">
         <span class="row__fig">WEB → APP</span>
-        <div class="row__body"><h3>Partner offers feed in loyalty</h3><p>Led development and testing of a new offers feed, on the website first and then the app, built with loyalty marketing and product and technology. I also contributed to discovery for the new loyalty scheme.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="zero">0 to 1</li><li data-skill="loyalty">Loyalty</li></ul><h3>Partner offers feed in loyalty</h3><p>Led development and testing of a new offers feed, on the website first and then the app, built with loyalty marketing and product and technology. I also contributed to discovery for the new loyalty scheme.</p></div>
         <span class="row__co">H&amp;B</span>
       </li>
 
       <li class="row" data-lead data-co="ms">
         <span class="row__fig">SHELVED</span>
-        <div class="row__body"><h3>Sparks Plus, a paid membership tier</h3><p>Led the external research, built a proof of concept and tested it in market. When it missed the financial targets, I helped make the data-backed decision to stop. The result I'm proudest of is the one that isn't on the shelf.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="discovery">Discovery</li><li data-skill="zero">0 to 1</li></ul><h3>Sparks Plus, a paid membership tier</h3><p>Led the external research, built a proof of concept and tested it in market. When it missed the financial targets, I helped make the data-backed decision to stop. The result I'm proudest of is the one that isn't on the shelf.</p></div>
         <span class="row__co">M&amp;S</span>
       </li>
       <li class="row" data-co="ms">
         <span class="row__fig">+5%</span>
-        <div class="row__body"><h3>Customer identity data captured in Sparks</h3><p>From a new profile builder and preference centre.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="loyalty">Loyalty</li></ul><h3>Launched a profile builder and preference centre for Sparks</h3><p>5% more customer identity data captured.</p></div>
         <span class="row__co">M&amp;S</span>
       </li>
       <li class="row" data-lead data-co="ms">
         <span class="row__fig">−3%</span>
-        <div class="row__body"><h3>Checkout bounce rate</h3><p>A/B testing on the critical payment flows.</p></div>
+        <div class="row__body"><ul class="row__skills" aria-label="Skills"><li data-skill="growth">Growth &amp; testing</li></ul><h3>Checkout bounce rate</h3><p>A/B testing on the critical payment flows.</p></div>
         <span class="row__co">M&amp;S</span>
       </li>
     </ol>

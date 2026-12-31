@@ -105,11 +105,14 @@
   /* ---------- timeline filter + ledger ---------- */
   const tabs = Array.from(document.querySelectorAll('.tl'));
   const rows = Array.from(document.querySelectorAll('#ledger .row'));
+  const skillBtns = Array.from(document.querySelectorAll('.sk'));
+  const rowSkills = new Map(rows.map(r => [r, Array.from(r.querySelectorAll('[data-skill]'), t => t.dataset.skill)]));
   const roleTitle = document.getElementById('roleTitle');
   const roleText = document.getElementById('roleText');
   const moreBtn = document.getElementById('ledgerMore');
   let expanded = false;
   let current = 'all';
+  let skill = 'all';
 
   const roles = {
     all: [
@@ -130,17 +133,25 @@
     ],
   };
 
+  const inRole = r => current === 'all' || r.dataset.co === current;
+  const inSkill = (r, s) => s === 'all' || rowSkills.get(r).includes(s);
+
   function render() {
+    // Highlights first, but only while nothing is filtered; the rest sit behind the button.
+    const unfiltered = current === 'all' && skill === 'all';
     rows.forEach(r => {
-      const match = current === 'all' || r.dataset.co === current;
-      let hide = !match;
-      // In the All view, show the highlights first; the rest sit behind the button.
-      if (match && current === 'all' && !expanded && !r.hasAttribute('data-lead')) hide = true;
-      r.hidden = hide;
+      r.hidden = !inRole(r) || !inSkill(r, skill) || (unfiltered && !expanded && !r.hasAttribute('data-lead'));
     });
-    const total = rows.length;
-    moreBtn.hidden = current !== 'all';
-    moreBtn.textContent = expanded ? 'Show highlights only' : 'Show all ' + total + ' results';
+    skillBtns.forEach(b => {
+      const s = b.dataset.skill;
+      b.setAttribute('aria-pressed', String(s === skill));
+      if (s === 'all') return;
+      const n = rows.filter(r => inRole(r) && inSkill(r, s)).length;
+      b.querySelector('.sk__n').textContent = n;
+      b.disabled = n === 0;
+    });
+    moreBtn.hidden = !unfiltered;
+    moreBtn.textContent = expanded ? 'Show highlights only' : 'Show all ' + rows.length + ' results';
     const [t, p] = roles[current];
     roleTitle.textContent = t;
     roleText.textContent = p;
@@ -149,16 +160,24 @@
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       current = tab.dataset.co;
+      // Keep the chosen skill unless this role has no results for it.
+      if (!rows.some(r => inRole(r) && inSkill(r, skill))) skill = 'all';
       tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
       render();
     });
   });
+  skillBtns.forEach(b => b.addEventListener('click', () => {
+    skill = b.dataset.skill === skill ? 'all' : b.dataset.skill;
+    render();
+  }));
+  document.getElementById('skills').hidden = false;
   moreBtn.addEventListener('click', () => { expanded = !expanded; render(); });
   render();
 
   document.querySelectorAll('[data-jump]').forEach(a => {
     a.addEventListener('click', () => {
       const tab = tabs.find(t => t.dataset.co === a.dataset.jump);
+      skill = 'all';
       if (tab) tab.click();
     });
   });

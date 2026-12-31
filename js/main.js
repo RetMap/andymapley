@@ -77,6 +77,31 @@
     });
   });
 
+  /* ---------- case studies: one story open at a time (all open without JS) ---------- */
+  const cases = Array.from(document.querySelectorAll('.case')).map(card => {
+    const btn = card.querySelector('.case__btn');
+    return { card, btn, story: document.getElementById(btn.getAttribute('aria-controls')) };
+  });
+  function openCase(target) {
+    cases.forEach(c => {
+      const open = c === target;
+      c.card.classList.toggle('is-open', open);
+      c.story.hidden = !open;
+      c.btn.setAttribute('aria-expanded', String(open));
+      c.btn.textContent = open ? 'Close the story' : 'Read the full story';
+    });
+  }
+  cases.forEach(c => {
+    c.btn.hidden = false;
+    c.btn.addEventListener('click', () => {
+      const before = c.card.getBoundingClientRect().top;
+      openCase(c.card.classList.contains('is-open') ? null : c);
+      // Closing a story above this card must not move the card the reader just tapped.
+      window.scrollBy({ top: c.card.getBoundingClientRect().top - before, behavior: 'instant' });
+    });
+  });
+  openCase(null);
+
   /* ---------- timeline filter + ledger ---------- */
   const tabs = Array.from(document.querySelectorAll('.tl'));
   const rows = Array.from(document.querySelectorAll('#ledger .row'));

@@ -27,6 +27,7 @@
   <a class="nav__mark" href="#top" aria-label="Andy Mapley, back to top">Andy Mapley</a>
   <nav class="nav__links" aria-label="Sections">
     <a href="#record">Experience</a>
+    <a href="#cases">Case studies</a>
     <a href="#work">Work</a>
     <a href="#about">About</a>
     <a href="#shelf">Shelf</a>
@@ -249,6 +250,62 @@
       </li>
     </ol>
     <button type="button" class="more" id="ledgerMore" hidden>Show all results</button>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="cases" id="cases" data-nav="blue" aria-labelledby="cases-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Case studies</p>
+      <h2 id="cases-title" class="display">The decisions behind the work.</h2>
+      <p class="sec-head__p">Three pieces of work, start to finish. Open a card for the full story.</p>
+    </div>
+
+    <!-- Each story follows its card in the source. On wide screens CSS moves the open story below the row of cards. -->
+    <div class="cases__grid">
+      <article class="case" id="case-1" aria-labelledby="case-1-title">
+        <span class="case__co">M&amp;S</span>
+        <h3 id="case-1-title">Sparks Plus: a few customers paid, but the numbers didn't add up</h3>
+        <h4>Problem</h4>
+        <p>M&amp;S Sparks had a group of very loyal customers who drove a large share of the scheme's value. Would a paid tier with more benefits make them worth even more?</p>
+        <button type="button" class="case__btn" id="case-1-btn" aria-expanded="true" aria-controls="case-1-story" aria-labelledby="case-1-btn case-1-title" hidden>Read the full story</button>
+      </article>
+      <div class="story" id="case-1-story" data-parts="4" role="region" aria-labelledby="case-1-title">
+        <div><h4>What we did</h4><p>I led discovery and customer research to define the tier, then we tested a proof of concept with a sign-up landing page, more research and trials in some stores.</p></div>
+        <div><h4>What we found</h4><p>A small group signed up and paid, but only a tiny fraction of Sparks members. Their spending didn't rise enough to justify a rollout.</p></div>
+        <div><h4>The decision</h4><p>I helped bring the evidence together, and as a cross-functional team we decided to stop. Paying members kept their benefits for the promised period, then moved back to standard Sparks.</p></div>
+        <div><h4>What I'd do differently</h4><p>I'd test more versions of the benefits, earlier, to find out whether any of them changed how much people spent.</p></div>
+      </div>
+
+      <article class="case" id="case-2" aria-labelledby="case-2-title">
+        <span class="case__co">TUI</span>
+        <h3 id="case-2-title">Moving TUI's landing pages to a new platform: from five months to a few weeks</h3>
+        <h4>Problem</h4>
+        <p>TUI's old front end was slow to update and hard to release on. I owned the move to the new platform for destination, holiday type and supporting pages, across markets that each had their own back end.</p>
+        <button type="button" class="case__btn" id="case-2-btn" aria-expanded="true" aria-controls="case-2-story" aria-labelledby="case-2-btn case-2-title" hidden>Read the full story</button>
+      </article>
+      <div class="story" id="case-2-story" data-parts="5" role="region" aria-labelledby="case-2-title">
+        <div><h4>What I chose</h4><p>I prioritised by commercial value, then by which markets were ready. The UK and Germany were worth the most, but Germany couldn't start until about 18 months in. So we began with the UK, moved on to the Nordics, the Netherlands and Belgium, then took on Germany. We redesigned the pages but kept the existing content, so we weren't waiting on every market to rewrite theirs.</p></div>
+        <div><h4>What we gave up</h4><p>Moving to one global template meant removing components that some markets wanted to keep. If a market could show something was vital, we added it before the test. Otherwise it came afterwards.</p></div>
+        <div><h4>Keeping it safe</h4><p>Search and paid performance had to hold steady or improve. Each new page started with a small share of traffic and was tested against the old one, going to 100% only when the numbers held up.</p></div>
+        <div><h4>Result</h4><p>13.2% more customers entered the booking flow on UK holiday type pages. The first migration took four to five months. Recent ones take two to four weeks.</p></div>
+        <div><h4>What I'd do differently</h4><p>I'd make the case early for tackling some of the back end too, and plan for several markets at once.</p></div>
+      </div>
+
+      <article class="case" id="case-3" aria-labelledby="case-3-title">
+        <span class="case__co">TUI</span>
+        <h3 id="case-3-title">Building page-level A/B testing at TUI</h3>
+        <h4>Problem</h4>
+        <p>We could test components on a page, but not one whole page against another. With every team moving to a new platform, we had no way to prove a new page beat the old one.</p>
+        <button type="button" class="case__btn" id="case-3-btn" aria-expanded="true" aria-controls="case-3-story" aria-labelledby="case-3-btn case-3-title" hidden>Read the full story</button>
+      </article>
+      <div class="story" id="case-3-story" data-parts="3" role="region" aria-labelledby="case-3-title">
+        <div><h4>What I chose</h4><p>We reviewed third-party tools, but they were expensive for what we needed. We decided to build in-house. I defined the requirements and worked with architecture and engineering to turn them into a working product.</p></div>
+        <div><h4>Result</h4><p>TUI's digital teams could test new pages against old ones before rolling them out, and used it beyond the migration too. In the Netherlands, early results showed customers behaving differently, so we changed the template there.</p></div>
+        <div><h4>What came next</h4><p>I put self-service on the roadmap, so teams could ramp their own tests up and down. The product manager who took over from me delivered it.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 

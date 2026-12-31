@@ -113,10 +113,13 @@ ul, ol { padding: 0; list-style: none; }
   border: 2px solid transparent;
   transition: transform .25s var(--ease), background .2s, color .2s;
 }
-.btn:hover { transform: translateY(-3px); }
 .btn--yellow { background: var(--yellow); color: var(--ink); }
 .btn--line { border-color: rgba(255,255,255,.55); color: var(--white); }
-.btn--line:hover { background: var(--white); color: var(--blue); }
+/* Only where there is a real pointer: on touch screens a tap leaves :hover stuck on */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-3px); }
+  .btn--line:hover { background: var(--white); color: var(--blue); }
+}
 
 /* ---------- hero ---------- */
 .hero {
@@ -147,6 +150,12 @@ ul, ol { padding: 0; list-style: none; }
 .hero__title .hl { color: var(--yellow); }
 .hero__sub { max-width: 52ch; margin: clamp(22px, 4vh, 40px) 0 28px; font-size: clamp(1rem, 1.25vw, 1.15rem); color: rgba(255,255,255,.88); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn--phone { display: none; }
+/* Phones: the nav drops its section links here, so the hero offers case studies in an even two by two */
+@media (max-width: 720px) {
+  .hero__actions { display: grid; grid-template-columns: 1fr 1fr; max-width: 440px; }
+  .hero__actions .btn { display: flex; justify-content: center; align-items: center; padding-left: 8px; padding-right: 8px; text-align: center; }
+}
 
 /* ---------- funnel widget ---------- */
 .funnel {
